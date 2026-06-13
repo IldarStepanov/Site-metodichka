@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Методическая разработка | Задача 8</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #eef2f5;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            line-height: 1.5;
+            color: #1e2a3e;
+            padding: 2rem 1rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.12);
+            padding: 2rem 2rem 2.5rem 2rem;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1e3c72, #2b4c7c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+            border-left: 5px solid #2b4c7c;
+            padding-left: 1rem;
+        }
+        h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin: 1.8rem 0 1rem 0;
+            color: #0f3b5c;
+            border-left: 4px solid #5b8cbc;
+            padding-left: 1rem;
+        }
+        .card {
+            background: #f8fafc;
+            border-radius: 24px;
+            padding: 1.2rem 1.8rem;
+            margin: 1.2rem 0;
+            border: 1px solid #e2edf7;
+        }
+        .badge {
+            background: #d9e8f5;
+            color: #1e4a6e;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            display: inline-block;
+            margin-bottom: 0.8rem;
+        }
+        .task-text {
+            background: #fefce8;
+            border-left: 5px solid #eab308;
+        }
+        .math-block {
+            background: #e3f0fa;
+            border-left: 5px solid #2b4c7c;
+            margin: 1.2rem 0;
+        }
+        .math-block .badge {
+            background: #c4d9f0;
+            color: #1e4a6e;
+        }
+        .file-link {
+            display: inline-block;
+            background: #2b4c7c;
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .file-link:hover {
+            background: #1e3c72;
+        }
+        .centered {
+            text-align: center;
+            margin: 1rem 0 0.5rem 0;
+        }
+        .answer {
+            background: #e6f7ec;
+            border-left: 4px solid #2c7a4b;
+            padding: 0.8rem 1rem;
+            margin-top: 0.6rem;
+            border-radius: 16px;
+            display: none;
+        }
+        .answer.show { display: block; }
+        .question-item, .reflection-item {
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #e2edf7;
+            padding-bottom: 0.8rem;
+        }
+        .question-header, .reflection-header {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 600;
+            color: #1e4a6e;
+            user-select: none;
+        }
+        .question-header:hover, .reflection-header:hover {
+            color: #0f3b5c;
+            text-decoration: underline;
+        }
+        .toggle-icon {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        .reflection-answer {
+            background: #f0f3f8;
+            border-left: 4px solid #5b8cbc;
+            padding: 0.8rem 1rem;
+            margin-top: 0.6rem;
+            border-radius: 16px;
+            display: none;
+        }
+        .reflection-answer.show { display: block; }
+        .video-container {
+            display: flex;
+            justify-content: center;
+            margin: 1.5rem 0;
+        }
+        video {
+            max-width: 100%;
+            border-radius: 24px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            border: 1px solid #dce5ef;
+        }
+        .img-container {
+            display: flex;
+            justify-content: center;
+            margin: 1.5rem 0;
+        }
+        .img-container img {
+            max-width: 100%;
+            border-radius: 24px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            border: 1px solid #dce5ef;
+            background: white;
+        }
+        hr {
+            margin: 1.5rem 0;
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, #cbdde9, transparent);
+        }
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .nav-center {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .nav-center a, .nav-arrow a {
+            background: #d9e8f5;
+            color: #1e4a6e;
+            padding: 0.4rem 0.9rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+        .nav-center a:hover, .nav-arrow a:hover {
+            background: #bdd4e8;
+        }
+        .nav-center a.active {
+            background: #2b4c7c;
+            color: white;
+        }
+        .nav-arrow {
+            display: flex;
+            gap: 1rem;
+        }
+        @media (max-width: 700px) {
+            .container { padding: 1.2rem; }
+            h1 { font-size: 1.6rem; }
+            h2 { font-size: 1.3rem; }
+            .nav-center a { padding: 0.3rem 0.7rem; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Верхняя навигация -->
+    <div class="nav">
+        <div class="nav-arrow">
+            <a href="7.html">← Предыдущая</a>
+        </div>
+        <div class="nav-center">
+            <a href="index.html">Главная</a>
+            <a href="1.html">1</a>
+            <a href="2.html">2</a>
+            <a href="3.html">3</a>
+            <a href="4.html">4</a>
+            <a href="5.html">5</a>
+            <a href="6.html">6</a>
+            <a href="7.html">7</a>
+            <a href="8.html" class="active">8</a>
+        </div>
+
+    </div>
+
+    <h1>Робот-пылесос</h1>
+    
+    <div class="card task-text">
+        <div class="badge">📋 Условие задачи</div>
+        <p><strong>Ограничение по времени:</strong> 1 секунда</p>
+        <p><strong>Ограничение по памяти:</strong> 256 мегабайт</p>
+        <p>Робот начинает движение из точки (0,0) на целочисленной координатной плоскости. Ему подаётся последовательность из <em>n</em> команд. Каждая команда задаётся направлением (одна из букв: <strong>E</strong> (восток), <strong>N</strong> (север), <strong>W</strong> (запад), <strong>S</strong> (юг)) и целым числом <em>d</em> — количеством шагов. Робот перемещается строго по прямой, последовательно посещая целочисленные клетки (координаты (x,y), где x и y — целые).</p>
+        <p>Требуется найти <strong>количество различных клеток</strong>, которые робот посетил хотя бы один раз за всё время своего движения (включая начальную точку).</p>
+        <p>В качестве математической модели маршрут робота можно представить в виде объединения отрезков, параллельных осям координат. Каждый отрезок заметает несколько целых точек.</p>
+        <p><strong>Формат входных данных</strong><br>
+        Первая строка содержит одно целое число <em>n</em> (1 ≤ n ≤ 100 000) — количество команд.<br>
+        Далее следуют <em>n</em> строк, каждая из которых содержит символ направления (E, N, W, S) и целое число <em>d</em> (1 ≤ d ≤ 10<sup>9</sup>).</p>
+        <p><strong>Формат выходных данных</strong><br>
+        Выведите одно целое число — количество различных посещённых клеток.</p>
+    </div>
+
+    <!-- Наводящие вопросы (геометрическая интерпретация) -->
+    <div class="card">
+        <div class="badge">🔍 Вопросы, подводящие к математической формализации</div>
+        <ol>
+            <li>Как можно представить движение робота на координатной плоскости? Какие геометрические фигуры образуются при движении?</li>
+            <li>Если робот движется горизонтально, сколько новых клеток он посещает? Зависит ли это от того, проходил ли он уже по этим клеткам?</li>
+            <li>Как определить, пересекается ли новый отрезок пути с уже пройденными отрезками? Какие структуры данных помогут эффективно хранить посещённые горизонтальные и вертикальные отрезки?</li>
+            <li>Как подсчитать суммарное количество клеток?</li>
+        </ol>
+    </div>
+
+    <!-- Математическая формализация (с изображением 8.png) -->
+    <div class="card math-block">
+        <div class="badge">📐 Математическая формализация</div>
+        <p>Маршрут робота представляет собой ломаную, состоящую из горизонтальных и вертикальных отрезков. Каждый отрезок можно представить как множество целых точек (x,y) с целыми координатами. Задача сводится к подсчёту количества целых точек в объединении всех таких отрезков.</p>
+        <p>Основная идея: разбить маршрут на горизонтальные и вертикальные фрагменты, затем использовать метод <strong>заметающей прямой</strong> (sweep line) для подсчёта уникальных точек. При этом важно учитывать, что точки пересечения горизонтальных и вертикальных отрезков не должны считаться дважды.</p>
+        <p>Альтернативный подход — преобразование координат и использование алгоритмов для подсчёта площади объединения прямоугольников. Каждый горизонтальный шаг можно рассматривать как «прямоугольник» высотой 1. Однако из-за того, что робот может многократно проходить по одной линии, необходимо аккуратно обрабатывать перекрытия.</p>
+        <p><strong>Наглядная интерпретация</strong> — на рисунке ниже показано, как маршрут робота разбивается на прямоугольные области. Каждая такая область соответствует непрерывному множеству клеток, которые робот посетил в одном направлении. Подсчёт площади объединения этих прямоугольников даёт ответ.</p>
+        <div class="img-container">
+            <img src="8.png" alt="Иллюстрация к задаче: прямоугольники, соответствующие маршруту робота">
+        </div>
+    </div>
+
+    <!-- Подготовительные задания (частный случай) -->
+    <h2>📝 Подготовительные задания</h2>
+    <div class="card">
+        Рассмотрим маленький маршрут.</p>
+        <p><strong>Исходные данные:</strong> n = 4, команды: <code>E 2</code>, <code>N 1</code>, <code>W 2</code>, <code>S 1</code>. Начальная точка (0,0).</p>
+        <ul>
+            <li>Начертите координатную плоскость и отметьте путь робота. Запишите все посещённые клетки (целые координаты).</li>
+            <li>Подсчитайте количество различных клеток. Проверьте, что оно равно площади фигуры, образованной отрезками.</li>
+            <li>Разбейте маршрут на горизонтальные отрезки (например, на y = 0, y = 1) и вертикальные. Попробуйте подсчитать количество клеток через формулу: длина каждого отрезка минус наложения.</li>
+            <li>Придумайте способ избежать двойного счёта угловых клеток (точек поворота).</li>
+            <li>Теперь рассмотрите пример из условия: 5 команд <code>E 2, N 2, W 4, S 4, E 4</code>. Постройте маршрут на бумаге. Убедитесь, что общее количество посещённых клеток равно 17.</li>
+            <li>Попробуйте применить метод «развёртки» к этому примеру: отсортируйте все горизонтальные отрезки по y-координате и для каждого y найдите объединение проекций на ось X. Суммируйте длины объединений.</li>
+        </ul>
+        </ol>
+    </div>
+
+    <!-- Анимация частного случая -->
+    <h2>🎬 Анимация частного случая</h2>
+    <div class="card">
+        <p>Визуализация процесса подсчёта уникальных клеток с помощью заметающей прямой.</p>
+        <div class="video-container">
+            <video height="300" controls style="border-radius: 20px; display: block; margin: 0 auto;">
+                <source src="video/8.mp4" type="video/mp4">
+                Ваш браузер не поддерживает тег видео. <a href="8.mp4">Скачайте видео</a> для просмотра.
+            </video>
+        </div>
+    </div>
+
+    <!-- Программная реализация -->
+    <h2>💻 Программная реализация</h2>
+    <div class="card">
+        <div class="centered">
+            <a href="program/8.cc" class="file-link" download="8.cc">📥 Скачать решение</a>
+        </div>
+    </div>
+
+    <!-- Вопросы для рефлексии -->
+    <h2>🔄 Вопросы для рефлексии</h2>
+    <div class="card">
+        <p><em>Нажмите на вопрос, чтобы увидеть размышления и ответ.</em></p>
+
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>1.</strong> Какие алгоритмические методы из предыдущих задач оказались полезны?
+            </div>
+            <div class="reflection-answer">Сжатие координат (из задач на отрезки), заметающая прямая (sweep line), использование структур для работы с интервалами (дерево отрезков / BIT). Также метод двух указателей из задачи «Вечер кёрлинга» помогает при обработке событий.</div>
+        </div>
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>2.</strong> Почему простое хранение посещённых точек в хеш-таблице не подходит для больших ограничений?
+            </div>
+            <div class="reflection-answer">Шаги могут быть до 10<sup>9</sup>, а количество команд — 10<sup>5</sup>. Максимальное количество посещённых точек может достигать порядка 10<sup>14</sup>, что невозможно сохранить в памяти. Нужно агрегировать информацию по отрезкам.</div>
+        </div>
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>3.</strong> В чём заключается основная трудность при подсчёте площади объединения прямоугольников? Как её преодолеть?
+            </div>
+            <div class="reflection-answer">Трудность в правильном учёте пересечений и наложений. Преодолевается с помощью заметающей прямой: сортируем события (начало и конец отрезка), поддерживаем текущую длину объединения горизонтальных проекций на оси X и умножаем на расстояние по Y между событиями.</div>
+        </div>
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>4.</strong> Какую роль играет изображение «8.png» в понимании решения?
+            </div>
+            <div class="reflection-answer">Оно визуализирует разбиение маршрута на прямоугольные зоны, которые удобно обрабатывать алгоритмом заметающей прямой. Показывает, что задача сводится к нахождению площади объединения нескольких прямоугольников, а не к перебору точек.</div>
+        </div>
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>5.</strong> Почему в примере из условия ответ 17? Как его получить, не перебирая все клетки?
+            </div>
+            <div class="reflection-answer">Маршрут образует фигуру, которая состоит из прямоугольников: первый от (0,0) до (2,2), затем от (2,2) до (-2,2), потом вниз до (-2,-2) и обратно вправо до (2,-2). Конечный отрезок E 4 от (-2,-2) до (2,-2) завершает. Объединение покрывает 17 целых точек. Подсчёт через разбиение на горизонтальные полосы даёт тот же результат.</div>
+        </div>
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>6.</strong> Как бы вы модифицировали алгоритм, если бы нужно было учитывать только клетки, которые робот посетил ровно один раз (без повторов)?
+            </div>
+            <div class="reflection-answer">Пришлось бы учитывать кратность покрытия. Можно использовать дерево отрезков с подсчётом количества отрезков, покрывающих точку, и затем суммировать только те участки, где покрытие равно 1. Это усложняет структуру, но остаётся в рамках sweep line.</div>
+        </div>
+    </div>
+
+    <hr>
+    <!-- Нижняя навигация -->
+    <div class="nav">
+        <div class="nav-arrow">
+            <a href="7.html">← Предыдущая</a>
+        </div>
+        <div class="nav-center">
+            <a href="index.html">Главная</a>
+            <a href="1.html">1</a>
+            <a href="2.html">2</a>
+            <a href="3.html">3</a>
+            <a href="4.html">4</a>
+            <a href="5.html">5</a>
+            <a href="6.html">6</a>
+            <a href="7.html">7</a>
+            <a href="8.html" class="active">8</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleAnswer(headerElement, targetClass) {
+        let nextElem = headerElement.nextElementSibling;
+        while (nextElem && !nextElem.matches(targetClass)) nextElem = nextElem.nextElementSibling;
+        if (nextElem) {
+            nextElem.classList.toggle('show');
+            let iconSpan = headerElement.querySelector('.toggle-icon');
+            if (iconSpan) iconSpan.textContent = nextElem.classList.contains('show') ? '▼' : '▶';
+        }
+    }
+</script>
+</body>
+</html>

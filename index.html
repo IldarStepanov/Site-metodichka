@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Система заданий | Префиксные и суффиксные вычисления</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #eef2f5;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            line-height: 1.5;
+            color: #1e2a3e;
+            padding: 2rem 1rem;
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.12);
+            padding: 2rem 2rem 2.5rem 2rem;
+        }
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-align: center;
+            color: #1e4663;
+            margin-bottom: 0.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 3px solid #5b8cbc;
+            display: inline-block;
+            width: auto;
+        }
+        .title-wrapper {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin: 1.8rem 0 1rem 0;
+            color: #0f3b5c;
+            border-left: 4px solid #5b8cbc;
+            padding-left: 1rem;
+        }
+        .card {
+            background: #f8fafc;
+            border-radius: 24px;
+            padding: 1.2rem 1.8rem;
+            margin: 1.2rem 0;
+            border: 1px solid #e2edf7;
+        }
+        .badge {
+            background: #d9e8f5;
+            color: #1e4a6e;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            display: inline-block;
+            margin-bottom: 0.8rem;
+        }
+        .goal-box {
+            background: #e3f0fa;
+            border-left: 5px solid #2b4c7c;
+        }
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        th {
+            background: #2b4c7c;
+            color: white;
+            padding: 0.9rem 0.8rem;
+            font-weight: 600;
+            text-align: center;
+        }
+        td {
+            border: 1px solid #dce5ef;
+            padding: 0.7rem 0.8rem;
+            vertical-align: top;
+        }
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        .task-link {
+            color: #1e4a6e;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1px dashed #5b8cbc;
+        }
+        .task-link:hover {
+            color: #0f3b5c;
+            border-bottom-style: solid;
+        }
+        .level-badge {
+            display: inline-block;
+            background: #d9e8f5;
+            border-radius: 30px;
+            padding: 0.2rem 0.6rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #1e4a6e;
+        }
+        .nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .nav-center {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .nav-center a {
+            background: #d9e8f5;
+            color: #1e4a6e;
+            padding: 0.4rem 0.9rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+        .nav-center a:hover {
+            background: #bdd4e8;
+        }
+        .nav-center a.active {
+            background: #2b4c7c;
+            color: white;
+        }
+        hr {
+            margin: 1.5rem 0;
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, #cbdde9, transparent);
+        }
+        footer {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #6c869c;
+        }
+        @media (max-width: 700px) {
+            .container { padding: 1.2rem; }
+            h1 { font-size: 1.6rem; }
+            th, td { padding: 0.5rem; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Навигация (без стрелок) -->
+    <div class="nav">
+        <div class="nav-center">
+            <a href="0.html" class="active">Главная</a>
+            <a href="1.html">1</a>
+            <a href="2.html">2</a>
+            <a href="3.html">3</a>
+            <a href="4.html">4</a>
+            <a href="5.html">5</a>
+            <a href="6.html">6</a>
+            <a href="7.html">7</a>
+            <a href="8.html">8</a>
+        </div>
+    </div>
+
+    <div class="title-wrapper">
+        <h1>Префиксные и суффиксные вычисления и смежные алгоритмы</h1>
+    </div>
+    
+    <!-- Цель изучения -->
+    <div class="card goal-box">
+        <p><strong>После освоения системы заданий ученик сможет:</strong></p>
+        <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+            <li>Применять префиксные суммы для быстрого вычисления сумм на отрезках и решения задач разбиения.</li>
+            <li>Использовать префиксные и суффиксные минимумы/максимумы для оптимизации переборных алгоритмов.</li>
+            <li>Комбинировать префиксные вычисления с жадными алгоритмами и методом двух указателей.</li>
+            <li>Реализовывать дерево отрезков для поиска максимумов и решать задачи на расширяющиеся интервалы.</li>
+            <li>Применять сжатие координат и сканирующую прямую для подсчёта площади объединения фигур.</li>
+            <li>Интегрировать изученные техники в комплексных задачах олимпиадного уровня.</li>
+        </ul>
+    </div>
+
+    <!-- Содержание (таблица) -->
+    <h2>📚 Содержание</h2>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr><th>№</th><th>Название</th><th>Тематика</th><th>Уровень</th><th>Формируемые навыки</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td><a href="1.html" class="task-link">Рассади болельщиков</a></td><td>Префиксная сумма, электронные таблицы</td><td><span class="level-badge">1</span></td><td>Закрепить понятие префиксной суммы, научиться применять его для разбиения массива на части по равенству сумм.</td></tr>
+                <tr><td>2</td><td><a href="2.html" class="task-link">Сериал</a></td><td>Префиксный минимум, префиксный максимум</td><td><span class="level-badge">2</span></td><td>Научиться создавать и использовать не только массив сумм, но и комбинацию префиксных минимумов и суффиксных максимумов.</td></tr>
+                <tr><td>3</td><td><a href="3.html" class="task-link">Перекошенное разбиение</a></td><td>Префиксные суммы, префиксные и суффиксные минимумы</td><td><span class="level-badge">2</span></td><td>Освоить комбинацию ранее изученных префиксных сумм и префиксных/суффиксных минимумов.</td></tr>
+                <tr><td>4</td><td><a href="4.html" class="task-link">Гравитационная сортировка</a></td><td>Префиксные суммы, поиск максимумов</td><td><span class="level-badge">3</span></td><td>Научиться применять префиксные суммы для оптимизации моделирования процессов и находить максимумы на суффиксе.</td></tr>
+                <tr><td>5</td><td><a href="5.html" class="task-link">Прыгающий робот</a></td><td>Удвоение массива, префиксные и суффиксные максимумы</td><td><span class="level-badge">3</span></td><td>Научиться сводить задачу к поиску максимума на отрезке, используя префиксные и суффиксные максимумы.</td></tr>
+                <tr><td>6</td><td><a href="6.html" class="task-link">Вечер кёрлинга</a></td><td>Префиксные и суффиксные оптимумы, жадный алгоритм, метод двух указателей</td><td><span class="level-badge">4</span></td><td>Развить идею префиксных и суффиксных вычислений для использования в жадных алгоритмах и методе двух указателей.</td></tr>
+                <tr><td>7</td><td><a href="7.html" class="task-link">Камни</a></td><td>Дерево отрезков</td><td><span class="level-badge">4</span></td><td>Научиться применять дерево отрезков для поиска максимумов и решения задач на последовательное расширение интервала.</td></tr>
+                <tr><td>8</td><td><a href="8.html" class="task-link">Робот-пылесос</a></td><td>Сжатие координат, сканирующая прямая, дерево отрезков, префиксные суммы</td><td><span class="level-badge">5</span></td><td>Освоить комбинацию методов: сжатие координат, сканирующая прямая, дерево отрезков и префиксные суммы в одной задаче.</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <p style="font-size: 0.85rem; margin-top: -0.5rem;">* Уровни сложности: 1 – начальный, 2 – базовый, 3 – продвинутый, 4 – сложный, 5 – очень сложный.</p>
+
+    <!-- Рекомендации учителю -->
+    <h2>🧑‍🏫 Рекомендации учителю</h2>
+    <div class="card">
+        <div class="badge">📌 Как работать с данной страницей и системой заданий</div>
+        <ul style="margin-left: 1.5rem;">
+            <li><strong>Порядок изучения:</strong> рекомендуется проходить задачи по возрастанию номеров (от 1 до 8), так как они выстроены по нарастанию сложности и постепенному введению новых идей (от простых префиксных сумм до комбинации с деревом отрезков и сканирующей прямой).</li>
+           <li><strong>Форма работы:</strong> разбор совместно с учителем
+            </li>
+            <li><strong>Использование материалов:</strong> каждая задача содержит условие, наводящие вопросы, математическую формализацию, подготовительные задания (частный случай), анимацию и пример программной реализации. Это позволяет строить урок по принципу «от теории к практике».</li>
+            <li><strong>Проверка понимания:</strong> после выполнения задач рекомендуется провести рефлексию, используя блок «Вопросы для рефлексии» в конце каждой страницы. Также можно предложить учащимся модифицировать условие или придумать аналогичную задачу.</li></ul>
+        <hr>
+    <!-- Нижняя навигация (без стрелок) -->
+    <div class="nav">
+        <div class="nav-center">
+            <a href="0.html" class="active">Главная</a>
+            <a href="1.html">1</a>
+            <a href="2.html">2</a>
+            <a href="3.html">3</a>
+            <a href="4.html">4</a>
+            <a href="5.html">5</a>
+            <a href="6.html">6</a>
+            <a href="7.html">7</a>
+            <a href="8.html">8</a>
+        </div>
+    </div>
+    <footer>
+        Система заданий по теме «Префиксные и суффиксные вычисления и смежные алгоритмы»<br>
+        Методическая разработка для углублённого изучения информатики и математики
+    </footer>
+</div>
+</body>
+</html>

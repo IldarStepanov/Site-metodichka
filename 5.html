@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Методическая разработка | Прыгающий робот (Задача 5)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #eef2f5;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            line-height: 1.5;
+            color: #1e2a3e;
+            padding: 2rem 1rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.12);
+            padding: 2rem 2rem 2.5rem 2rem;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1e3c72, #2b4c7c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+            border-left: 5px solid #2b4c7c;
+            padding-left: 1rem;
+        }
+        h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin: 1.8rem 0 1rem 0;
+            color: #0f3b5c;
+            border-left: 4px solid #5b8cbc;
+            padding-left: 1rem;
+        }
+        .card {
+            background: #f8fafc;
+            border-radius: 24px;
+            padding: 1.2rem 1.8rem;
+            margin: 1.2rem 0;
+            border: 1px solid #e2edf7;
+        }
+        .badge {
+            background: #d9e8f5;
+            color: #1e4a6e;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            display: inline-block;
+            margin-bottom: 0.8rem;
+        }
+        .task-text {
+            background: #fefce8;
+            border-left: 5px solid #eab308;
+        }
+        .math-block {
+            background: #e3f0fa;
+            border-left: 5px solid #2b4c7c;
+            margin: 1.2rem 0;
+        }
+        .math-block .badge {
+            background: #c4d9f0;
+            color: #1e4a6e;
+        }
+        .file-link {
+            display: inline-block;
+            background: #2b4c7c;
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .file-link:hover {
+            background: #1e3c72;
+        }
+        .centered {
+            text-align: center;
+            margin: 1rem 0 0.5rem 0;
+        }
+        .answer {
+            background: #e6f7ec;
+            border-left: 4px solid #2c7a4b;
+            padding: 0.8rem 1rem;
+            margin-top: 0.6rem;
+            border-radius: 16px;
+            display: none;
+        }
+        .answer.show { display: block; }
+        .question-item, .reflection-item {
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #e2edf7;
+            padding-bottom: 0.8rem;
+        }
+        .question-header, .reflection-header {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 600;
+            color: #1e4a6e;
+            user-select: none;
+        }
+        .question-header:hover, .reflection-header:hover {
+            color: #0f3b5c;
+            text-decoration: underline;
+        }
+        .toggle-icon {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        .reflection-answer {
+            background: #f0f3f8;
+            border-left: 4px solid #5b8cbc;
+            padding: 0.8rem 1rem;
+            margin-top: 0.6rem;
+            border-radius: 16px;
+            display: none;
+        }
+        .reflection-answer.show { display: block; }
+        .video-container {
+            display: flex;
+            justify-content: center;
+            margin: 1.5rem 0;
+        }
+        video {
+            max-width: 100%;
+            border-radius: 24px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            border: 1px solid #dce5ef;
+        }
+        hr {
+            margin: 1.5rem 0;
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, #cbdde9, transparent);
+        }
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .nav-center {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .nav-center a, .nav-arrow a {
+            background: #d9e8f5;
+            color: #1e4a6e;
+            padding: 0.4rem 0.9rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+        .nav-center a:hover, .nav-arrow a:hover {
+            background: #bdd4e8;
+        }
+        .nav-center a.active {
+            background: #2b4c7c;
+            color: white;
+        }
+        .nav-arrow {
+            display: flex;
+            gap: 1rem;
+        }
+        pre {
+            background: #1e2a3e;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 20px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            margin: 1rem 0;
+        }
+        @media (max-width: 700px) {
+            .container { padding: 1.2rem; }
+            h1 { font-size: 1.6rem; }
+            h2 { font-size: 1.3rem; }
+            .nav-center a { padding: 0.3rem 0.7rem; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Верхняя навигация -->
+    <div class="nav">
+        <div class="nav-arrow">
+            <a href="4.html">← Предыдущая</a>
+        </div>
+        <div class="nav-center">
+            <a href="index.html">Главная</a>
+            <a href="1.html">1</a>
+            <a href="2.html">2</a>
+            <a href="3.html">3</a>
+            <a href="4.html">4</a>
+            <a href="5.html" class="active">5</a>
+            <a href="6.html">6</a>
+            <a href="7.html">7</a>
+            <a href="8.html">8</a>
+        </div>
+        <div class="nav-arrow">
+            <a href="6.html">Следующая →</a>
+        </div>
+    </div>
+
+    <h1>Прыгающий робот</h1>
+    
+    <div class="card task-text">
+        <div class="badge">📋 Условие задачи</div>
+        <p><strong>Ограничение по времени:</strong> 2 секунды</p>
+        <p>Компания «Flatland Dynamics» разрабатывает прыгающего робота. Для испытания робота используется полигон, на котором организован круговой маршрут из n специальных платформ, пронумерованных от 1 до n. Расстояние между i-й и i+1-й платформой равно d<sub>i</sub>, аналогично расстояние между n-й и 1-й платформой равно d<sub>n</sub>.</p>
+        <p>Робот оснащен искусственным интеллектом и в процессе испытания учится прыгать все дальше. В любой момент времени робот характеризуется своей ловкостью — целым числом a. Робот может перепрыгнуть с платформы i на платформу i+1, если a ≥ d<sub>i</sub>. Аналогично, прыжок с n-й платформы на 1-ю возможен, если a ≥ d<sub>n</sub>. При этом после каждого прыжка ловкость робота увеличивается на 1.</p>
+        <p>Разработчики робота выбирают одну из платформ в качестве стартовой. Они считают эксперимент удачным, если робот может, совершив n прыжков от текущей платформы к следующей, завершить полный круг и вернуться на ту же платформу. Разработчикам необходимо выяснить, для какого минимального значения начальной ловкости робота им удастся провести эксперимент и с какой платформы роботу следует начать прыжки.</p>
+
+        <p><strong>Формат входных данных</strong><br>
+        На первой строке ввода находится число n (3 ≤ n ≤ 10<sup>7</sup>).<br>
+        Вторая строка содержит одно целое число f, которое описывает формат, в котором задан массив расстояний между платформами.<br>
+        Если f = 1, то на третьей строке находятся n целых чисел d<sub>1</sub>, d<sub>2</sub>, ..., d<sub>n</sub> (1 ≤ d<sub>i</sub> ≤ 10<sup>9</sup>).<br>
+        Если f = 2, то на третьей строке находится число m (2 ≤ m ≤ min(n, 10<sup>5</sup>)) и три целых числа x, y и z (0 ≤ x, y, z ≤ 10<sup>9</sup>). На четвертой строке находятся m целых чисел c<sub>1</sub>, c<sub>2</sub>, ..., c<sub>m</sub> (1 ≤ c<sub>i</sub> ≤ 10<sup>9</sup>). Значения d<sub>i</sub> вычисляются по формулам: если 1 ≤ i ≤ m, то d<sub>i</sub> = c<sub>i</sub>; если m+1 ≤ i ≤ n, то d<sub>i</sub> = ((x·d<sub>i-2</sub> + y·d<sub>i-1</sub> + z) mod 10<sup>9</sup>) + 1.</p>
+
+        <p><strong>Формат выходных данных</strong><br>
+        Требуется вывести два целых числа: минимальную допустимую начальную ловкость a и номер стартовой платформы, на которую можно разместить робота, чтобы успешно провести эксперимент. Если возможных стартовых платформ для минимальной начальной ловкости несколько, можно вывести любую из них.</p>
+    </div>
+
+    <!-- Наводящие вопросы к математической формализации (не более 6, направляющие) -->
+    <div class="card">
+        <div class="badge">🔍 Вопросы, подводящие к математической формализации</div>
+        <ol>
+ 	    <li>Как преобразовать круговой маршрут в линейный, чтобы упростить анализ всех прыжков для одной стартовой позиции?</li>
+            <li>Какое условие должно выполняться, чтобы робот смог перепрыгнуть с одной платформы на следующую? запишите его в виде неравенства.</li>
+            <li>Как изменяется ловкость робота после каждого успешного прыжка? Запишите, чему равна ловкость перед k-м по счёту прыжком.</li>
+            <li>Сколько прыжков необходимо совершить, чтобы вернуться на стартовую платформу? Какие расстояния при этом встречаются?</li>
+            <li>Если выписать все неравенства для последовательных прыжков, на что похожи правые части этих неравенств? Как можно переписать каждое неравенство, чтобы выделить начальную ловкость?</li>
+        </ol>
+    </div>
+
+    <!-- Математическая формализация (строго по заданному тексту) -->
+    <div class="card math-block">
+        <div class="badge">📐 Математическая формализация</div>
+        <p>По условию робот прыгает по кругу, но это не очень удобно представлять в программировании на массивах. Более удобный формат — создать массив вдвое больше исходного, тем самым мы получим разрезанный и вытянутый в линию круг и обращение уже будет идти по привычным индексам.</p>
+        <p>В начале ловкость робота равна a и увеличивается на 1: a+1, a+2, a+n-1 — арифметическая прогрессия. Для осуществления прыжка необходимо, чтобы a_i ≥ d[i]. Для n-ого шага это неравенство выглядит так: a ≥ d[i+n-1] - (n-1). Чтобы пройти полный круг, начальная ловкость a должна удовлетворять неравенствам для всех i, т.е. a ≥ м(d[i+k] - k).</p>
+        <p>Заметим, что выражение для каждого прыжка вычитает еще и его номер из расстояния. Избавимся от этого введя преобразование: d'[k] = d[k] - k. Тогда d[i+k] - k = d'[i+k] + i. Подставляя это в неравенство для a получим: a ≥ max<sub>k=0..n-1</sub> (d'<sub>i+k</sub> + i) = i + max<sub>k=0..n-1</sub> d'<sub>i+k</sub>.</p>
+    </div>
+
+    <!-- Подготовительные задания, подводящие к написанию программы -->
+    <h2>📝 Подготовительные задания</h2>
+    <div class="card">
+        <ol>
+            <li><strong>Разбор на маленьком примере.</strong> 
+<p>Возьмите массив d = [5, 8, 6, 4, 7]. </p>
+<p>Постройте удвоенный массив длины 10. </p>
+<p>Для каждой стартовой позиции s=1..5 вычислите набор значений d[i+k] - k для k=0..4. </p>
+<p>Найдите для каждого s максимальное из этих значений — это и есть минимальная начальная ловкость для старта с s. </p>
+<p>Сравните с ответом, полученным по формуле из формализации.</p></li>
+            <li><strong>Вычисление преобразованного массива.</strong> 
+<p>Для того же примера вычислите массив d'[i] = d[i] - i (для i=1..10 в удвоенном массиве).</p> 
+<p>Затем для каждого s найдите максимум на отрезке d'[s..s+4] и прибавьте s. </p>
+<p>Убедитесь, что результат совпадает с предыдущим шагом.</p></li>
+            <li><strong>Сборка алгоритма.</strong> Опишите последовательность действий для решения всей задачи.</li>
+        </ol>
+    </div>
+
+
+    <h2>🎬 Анимация частного случая</h2>
+    <div class="card">
+        <p>Наглядная демонстрация процесса прыжков робота по кругу. Видео иллюстрирует изменение ловкости и условия успешного прыжка.</p>
+        <div class="video-container">
+            <video height="300" controls style="border-radius: 20px; display: block; margin: 0 auto;">
+                <source src="video/5.mp4" type="video/mp4">
+                Ваш браузер не поддерживает тег видео. <a href="5.mp4">Скачайте видео</a> для просмотра.
+            </video>
+        </div>
+    </div>
+
+    <h2>💻 Программная реализация</h2>
+    <div class="card">
+        <div class="centered">
+            <a href="program/5.cc" class="file-link" download="5.cc">📥 Скачать решение</a>
+        </div>
+    </div>
+
+    <h2>🔄 Вопросы для рефлексии</h2>
+    <div class="card">
+        <p><em>Нажмите на вопрос, чтобы увидеть размышления и ответ.</em></p>
+
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>1.</strong> Какие идеи из предыдущих задач использовались в этой задаче?
+            </div>
+            <div class="reflection-answer">Использовались префиксные максимумы (как в задаче «Сериал» для суффиксных максимумов) и техника удвоения массива для обработки циклических структур.</div>
+        </div>
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>2.</strong> Что нового вы узнали при решении задачи о прыгающем роботе?
+            </div>
+            <div class="reflection-answer">Узнали, как преобразовывать неравенства с возрастающей арифметической прогрессией в задачу о максимуме на отрезке, а также метод удвоения массива для обработки циклов.</div>
+        </div>
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>3.</strong> Какие трудности возникли при реализации?
+            </div>
+            <div class="reflection-answer">Генерация последовательности для f=2 с большими числами и модом, работа с памятью для n=10<sup>7</sup>, эффективное вычисление максимумов на всех окнах длины n.</div>
+        </div>
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>4.</strong> Почему важно было выполнить преобразование d'[i] = d[i] - i?
+            </div>
+            <div class="reflection-answer">Потому что оно позволило вынести стартовую позицию из-под максимума, сведя задачу к поиску максимума на окне, что значительно упростило вычисления.</div>
+        </div>
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>5.</strong> Как проверить правильность найденного решения?
+            </div>
+            <div class="reflection-answer">Можно промоделировать прыжки для небольшого n и сравнить с ответом, полученным по формуле. Также протестировать на крайних случаях.</div>
+        </div>
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>6.</strong> Как изменится алгоритм, если ловкость после каждого прыжка не увеличивается на 1, а на другое число?
+            </div>
+            <div class="reflection-answer">Тогда вместо вычитания k-1 нужно было бы вычитать (k-1)*step, и преобразование d'[i] = d[i] - (i-1)*step привело бы к аналогичной формуле с добавлением s*step.</div>
+        </div>
+    </div>
+
+    <hr>
+    <!-- Нижняя навигация -->
+    <div class="nav">
+        <div class="nav-arrow">
+            <a href="4.html">← Предыдущая</a>
+        </div>
+        <div class="nav-center">
+            <a href="index.html">Главная</a>
+            <a href="1.html">1</a>
+            <a href="2.html">2</a>
+            <a href="3.html">3</a>
+            <a href="4.html">4</a>
+            <a href="5.html" class="active">5</a>
+            <a href="6.html">6</a>
+            <a href="7.html">7</a>
+            <a href="8.html">8</a>
+        </div>
+        <div class="nav-arrow">
+            <a href="6.html">Следующая →</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleAnswer(headerElement, targetClass) {
+        let nextElem = headerElement.nextElementSibling;
+        while (nextElem && !nextElem.matches(targetClass)) nextElem = nextElem.nextElementSibling;
+        if (nextElem) {
+            nextElem.classList.toggle('show');
+            let iconSpan = headerElement.querySelector('.toggle-icon');
+            if (iconSpan) iconSpan.textContent = nextElem.classList.contains('show') ? '▼' : '▶';
+        }
+    }
+</script>
+</body>
+</html>

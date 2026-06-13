@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Методическая разработка | Вечер кёрлинга (Задача 6)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #eef2f5;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            line-height: 1.5;
+            color: #1e2a3e;
+            padding: 2rem 1rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.12);
+            padding: 2rem 2rem 2.5rem 2rem;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1e3c72, #2b4c7c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+            border-left: 5px solid #2b4c7c;
+            padding-left: 1rem;
+        }
+        h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin: 1.8rem 0 1rem 0;
+            color: #0f3b5c;
+            border-left: 4px solid #5b8cbc;
+            padding-left: 1rem;
+        }
+        .card {
+            background: #f8fafc;
+            border-radius: 24px;
+            padding: 1.2rem 1.8rem;
+            margin: 1.2rem 0;
+            border: 1px solid #e2edf7;
+        }
+        .badge {
+            background: #d9e8f5;
+            color: #1e4a6e;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            display: inline-block;
+            margin-bottom: 0.8rem;
+        }
+        .task-text {
+            background: #fefce8;
+            border-left: 5px solid #eab308;
+        }
+        .math-block {
+            background: #e3f0fa;
+            border-left: 5px solid #2b4c7c;
+            margin: 1.2rem 0;
+        }
+        .math-block .badge {
+            background: #c4d9f0;
+            color: #1e4a6e;
+        }
+        .file-link {
+            display: inline-block;
+            background: #2b4c7c;
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .file-link:hover {
+            background: #1e3c72;
+        }
+        .centered {
+            text-align: center;
+            margin: 1rem 0 0.5rem 0;
+        }
+        .answer {
+            background: #e6f7ec;
+            border-left: 4px solid #2c7a4b;
+            padding: 0.8rem 1rem;
+            margin-top: 0.6rem;
+            border-radius: 16px;
+            display: none;
+        }
+        .answer.show { display: block; }
+        .question-item, .reflection-item {
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #e2edf7;
+            padding-bottom: 0.8rem;
+        }
+        .question-header, .reflection-header {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 600;
+            color: #1e4a6e;
+            user-select: none;
+        }
+        .question-header:hover, .reflection-header:hover {
+            color: #0f3b5c;
+            text-decoration: underline;
+        }
+        .toggle-icon {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        .reflection-answer {
+            background: #f0f3f8;
+            border-left: 4px solid #5b8cbc;
+            padding: 0.8rem 1rem;
+            margin-top: 0.6rem;
+            border-radius: 16px;
+            display: none;
+        }
+        .reflection-answer.show { display: block; }
+        .video-container {
+            display: flex;
+            justify-content: center;
+            margin: 1.5rem 0;
+        }
+        video {
+            max-width: 100%;
+            border-radius: 24px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            border: 1px solid #dce5ef;
+        }
+        hr {
+            margin: 1.5rem 0;
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, #cbdde9, transparent);
+        }
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .nav-center {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .nav-center a, .nav-arrow a {
+            background: #d9e8f5;
+            color: #1e4a6e;
+            padding: 0.4rem 0.9rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+        .nav-center a:hover, .nav-arrow a:hover {
+            background: #bdd4e8;
+        }
+        .nav-center a.active {
+            background: #2b4c7c;
+            color: white;
+        }
+        .nav-arrow {
+            display: flex;
+            gap: 1rem;
+        }
+        @media (max-width: 700px) {
+            .container { padding: 1.2rem; }
+            h1 { font-size: 1.6rem; }
+            h2 { font-size: 1.3rem; }
+            .nav-center a { padding: 0.3rem 0.7rem; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Верхняя навигация -->
+    <div class="nav">
+        <div class="nav-arrow">
+            <a href="5.html">← Предыдущая</a>
+        </div>
+        <div class="nav-center">
+            <a href="index.html">Главная</a>
+            <a href="1.html">1</a>
+            <a href="2.html">2</a>
+            <a href="3.html">3</a>
+            <a href="4.html">4</a>
+            <a href="5.html">5</a>
+            <a href="6.html" class="active">6</a>
+            <a href="7.html">7</a>
+            <a href="8.html">8</a>
+        </div>
+        <div class="nav-arrow">
+            <a href="7.html">Следующая →</a>
+        </div>
+    </div>
+
+    <h1>Вечер кёрлинга</h1>
+    
+    <div class="card task-text">
+        <div class="badge">📋 Условие задачи</div>
+        <p><strong>Ограничение по времени:</strong> 1 секунда</p>
+        <p>Сегодня вечером по телевизору на разных каналах будут показывать n матчей по кёрлингу, причём i-й матч начинается в момент времени l<sub>i</sub> и заканчивается в момент времени r<sub>i</sub>.</p>
+        <p>Василиса хочет посмотреть <strong>как можно больше матчей от начала до конца</strong>. При этом если какой-то матч заканчивается в момент времени r<sub>i</sub>, то она может после него посмотреть любой матч j, который начинается <strong>не раньше</strong> момента времени r<sub>i</sub>, то есть l<sub>j</sub> ≥ r<sub>i</sub> (моментальное переключение каналов). Также она хочет сделать перерыв длины хотя бы t между какими-то двумя играми, чтобы поужинать: должны найтись два последовательных матча i и j в её расписании, для которых l<sub>j</sub> - r<sub>i</sub> ≥ t. Перерыв не может быть до первого или после последнего матча.</p>
+        <p>Помогите Василисе составить набор, содержащий максимальное количество матчей, которые она сможет просмотреть полностью и при этом сделать перерыв не менее t, или определите, что такого набора не существует.</p>
+
+        <p><strong>Формат входных данных</strong><br>
+        Первая строка: число n (2 ≤ n ≤ 100 000) — количество матчей.<br>
+        Вторая строка: число t (1 ≤ t ≤ 1 000 000 000) — минимальная длина перерыва.<br>
+        Далее n строк: по два целых числа l<sub>i</sub>, r<sub>i</sub> (1 ≤ l<sub>i</sub> < r<sub>i</sub> ≤ 1 000 000 000).</p>
+
+        <p><strong>Формат выходных данных</strong><br>
+        Выведите число m — максимальное количество матчей. Во второй строке выведите m номеров матчей (в порядке просмотра).<br>
+        Если нельзя составить расписание хотя бы из двух матчей с перерывом не менее t, выведите -1.</p>
+    </div>
+
+    <!-- Наводящие вопросы (геометрическая интерпретация) -->
+    <div class="card">
+        <div class="badge">🔍 Вопросы, подводящие к математической формализации</div>
+        <ol>
+            <li>Как изобразить каждый матч геометрически? l<sub>i</sub> и r<sub>i</sub>?</li>
+            <li>Каким геометрическим свойством должны обладать отрезки, чтобы можно было перейти с одного на другой?</li>
+            <li>Нарисуйте несколько интервалов. Как визуально определить, что между двумя выбранными интервалами есть перерыв не менее t? (Обратите внимание на расстояние между правым концом первого и левым концом второго.)</li>
+            <li>Если временно забыть про перерыв, какая известная задача на интервалах напоминает выбор максимального количества матчей?</li>
+            <li>Какой алгоритм позволяет найти максимальное количество непересекающихся интервалов? </li>
+            <li>Теперь вернёмся к перерыву. Как, глядя на числовую прямую, можно попытаться разбить расписание на две части: матчи до перерыва и матчи после перерыва? Где на прямой находится перерыв?</li>
+	</ol>
+    </div>
+
+    <!-- Математическая формализация (сокращённая, без LaTeX, с индексами) -->
+    <div class="card math-block">
+        <div class="badge">📐 Математическая формализация (кратко)</div>
+        <p><strong>Без перерыва:</strong> классическая жадность: сортируем матчи по правой границе (r<sub>i</sub>) и последовательно берём те, у которых левая граница не меньше правой границы последнего взятого. Это даёт максимальное количество M и позволяет вычислить для каждого количества i минимально возможное время окончания i-го матча — массив best_end[i].</p>
+        <p><strong>С перерывом:</strong> дополнительно просматриваем матчи справа налево, получаем массив best_start_rev[j] — максимальное время начала первого матча (при движении справа) для набора из j матчей. Затем перебираем возможное количество матчей до перерыва i (от 1 до M-1) и с помощью двух указателей находим максимальное j, для которого best_end[i] + t ≤ best_start_rev[j]. Ответ — максимум i+j. Восстановить номера матчей можно, запоминая пути построения.</p>
+    </div>
+
+    <!-- Подготовительные задания (частный случай + указания) -->
+    <h2>📝 Подготовительные задания</h2>
+    <div class="card">
+        <p>Рассмотрите частный случай задачи:</strong> <code>n = 6, t = 2</code>. Матчи (начало, конец): <code>[1,3], [2,5], [4,6], [7,9], [8,10], [11,12]</code>. Номера матчей соответствуют порядку в списке (от 1 до 6).</p>
+        <ul>
+            <li>Начертите координатную прямую и отметьте на ней все интервалы. Это поможет увидеть расположение матчей во времени.</li>
+            <li>Сначала решите подзадачу без требования перерыва (только максимальное количество непересекающихся матчей). Примените жадный алгоритм: отсортируйте интервалы по правому концу, затем последовательно выбирайте те, у которых левый конец не меньше правого конца последнего выбранного. Запишите номера выбранных матчей в порядке просмотра.</li>
+            <li>Теперь введите условие перерыва. Попробуйте разбить просмотр на две части: до перерыва и после перерыва. Перебирайте возможное количество матчей до перерыва (1, 2, …). Для каждого варианта найдите максимальное количество матчей после перерыва, чтобы зазор между последним матчем до перерыва и первым матчем после перерыва был не менее t.</li>
+            <li>Вычислите массивы best_end[i] (минимальное время окончания i матчей, полученное жадным алгоритмом слева) и best_start_rev[j] (максимальное время начала j матчей, полученное жадным алгоритмом справа). Сравните их с результатами ручного перебора.</li>
+            <li>Примените метод двух указателей для нахождения оптимального i и j. Убедитесь, что он даёт тот же ответ, что и полный перебор.</li>
+            <li>Попробуйте изменить t (например, t = 5) и повторите анализ. Как меняется ответ?</li>
+        </ul>
+        </ol>
+    </div>
+
+    <!-- Анимация частного случая -->
+    <h2>🎬 Анимация частного случая</h2>
+    <div class="card">
+        <p>Наглядная демонстрация работы жадного алгоритма и двух указателей для задачи «Вечер кёрлинга».</p>
+        <div class="video-container">
+            <video height="300" controls style="border-radius: 20px; display: block; margin: 0 auto;">
+                <source src="video/6.mp4" type="video/mp4">
+                Ваш браузер не поддерживает тег видео. <a href="6.mp4">Скачайте видео</a> для просмотра.
+            </video>
+        </div>
+    </div>
+
+    <!-- Программная реализация (только ссылка на .cpp, CSV удалена) -->
+    <h2>💻 Программная реализация</h2>
+    <div class="card">
+        <div class="centered">
+            <a href="program/6.cc" class="file-link" download="6.cc">📥 Скачать решение</a>
+        </div>
+    </div>
+
+    <!-- Вопросы для рефлексии -->
+    <h2>🔄 Вопросы для рефлексии</h2>
+    <div class="card">
+        <p><em>Нажмите на вопрос, чтобы увидеть размышления и ответ.</em></p>
+
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>1.</strong> Какие алгоритмические идеи из предыдущих задач помогли в этой?
+            </div>
+            <div class="reflection-answer">Из задачи про непересекающиеся отрезки («Сериал») – жадный выбор по правому концу. Из задач на префиксные и суффиксные оптимумы – предвычисление best_end и best_start_rev. Метод двух указателей – для слияния.</div>
+        </div>
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>2.</strong> Почему жадный алгоритм работает именно при сортировке по правому концу?
+            </div>
+            <div class="reflection-answer">Он оставляет как можно больше места для следующих интервалов, что доказывается стандартным методом замены.</div>
+        </div>
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>3.</strong> Какие трудности возникли при учёте перерыва?
+            </div>
+            <div class="reflection-answer">Нужно было не просто максимизировать количество, но и гарантировать, что перерыв находится между двумя просмотренными матчами, а не в конце. Это привело к разбиению на две части и использованию двух указателей.</div>
+        </div>
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>4.</strong> Почему применим метод двух указателей?
+            </div>
+            <div class="reflection-answer">Массивы best_end и best_start_rev монотонны (best_end возрастает, best_start_rev убывает или возрастает в зависимости от определения), поэтому условие best_end[i] + t ≤ best_start_rev[j] позволяет при фиксированном i увеличивать j, а затем сдвигать i.</div>
+        </div>
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>5.</strong> Как проверить корректность выведенного набора матчей?
+            </div>
+            <div class="reflection-answer">Убедиться, что интервалы не пересекаются (конец предыдущего ≤ начало следующего), что между какой-то парой разница ≥ t, и что общее количество максимально (можно проверить перебором на малых тестах).</div>
+        </div>
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>6.</strong> Что изменится, если перерыв можно делать только после первого матча и перед последним?
+            </div>
+            <div class="reflection-answer">Задача упростится: нужно будет проверить только варианты с перерывом между i-м и (i+1)-м для всех i, что можно сделать за O(n).</div>
+        </div>
+    </div>
+
+    <hr>
+    <!-- Нижняя навигация -->
+    <div class="nav">
+        <div class="nav-arrow">
+            <a href="5.html">← Предыдущая</a>
+        </div>
+        <div class="nav-center">
+            <a href="index.html">Главная</a>
+            <a href="1.html">1</a>
+            <a href="2.html">2</a>
+            <a href="3.html">3</a>
+            <a href="4.html">4</a>
+            <a href="5.html">5</a>
+            <a href="6.html" class="active">6</a>
+            <a href="7.html">7</a>
+            <a href="8.html">8</a>
+        </div>
+        <div class="nav-arrow">
+            <a href="7.html">Следующая →</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleAnswer(headerElement, targetClass) {
+        let nextElem = headerElement.nextElementSibling;
+        while (nextElem && !nextElem.matches(targetClass)) nextElem = nextElem.nextElementSibling;
+        if (nextElem) {
+            nextElem.classList.toggle('show');
+            let iconSpan = headerElement.querySelector('.toggle-icon');
+            if (iconSpan) iconSpan.textContent = nextElem.classList.contains('show') ? '▼' : '▶';
+        }
+    }
+</script>
+</body>
+</html>

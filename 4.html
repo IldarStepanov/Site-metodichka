@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Методическая разработка | Гравитационная сортировка (Задача 4)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #eef2f5;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            line-height: 1.5;
+            color: #1e2a3e;
+            padding: 2rem 1rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.12);
+            padding: 2rem 2rem 2.5rem 2rem;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1e3c72, #2b4c7c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+            border-left: 5px solid #2b4c7c;
+            padding-left: 1rem;
+        }
+        h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin: 1.8rem 0 1rem 0;
+            color: #0f3b5c;
+            border-left: 4px solid #5b8cbc;
+            padding-left: 1rem;
+        }
+        .card {
+            background: #f8fafc;
+            border-radius: 24px;
+            padding: 1.2rem 1.8rem;
+            margin: 1.2rem 0;
+            border: 1px solid #e2edf7;
+        }
+        .badge {
+            background: #d9e8f5;
+            color: #1e4a6e;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            display: inline-block;
+            margin-bottom: 0.8rem;
+        }
+        .task-text {
+            background: #fefce8;
+            border-left: 5px solid #eab308;
+        }
+        .math-block {
+            background: #e3f0fa;
+            border-left: 5px solid #2b4c7c;
+            margin: 1.2rem 0;
+        }
+        .math-block .badge {
+            background: #c4d9f0;
+            color: #1e4a6e;
+        }
+        .file-link {
+            display: inline-block;
+            background: #2b4c7c;
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .file-link:hover {
+            background: #1e3c72;
+        }
+        .centered {
+            text-align: center;
+            margin: 1rem 0 0.5rem 0;
+        }
+        .answer {
+            background: #e6f7ec;
+            border-left: 4px solid #2c7a4b;
+            padding: 0.8rem 1rem;
+            margin-top: 0.6rem;
+            border-radius: 16px;
+            display: none;
+        }
+        .answer.show { display: block; }
+        .question-item, .reflection-item {
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #e2edf7;
+            padding-bottom: 0.8rem;
+        }
+        .question-header, .reflection-header {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 600;
+            color: #1e4a6e;
+            user-select: none;
+        }
+        .question-header:hover, .reflection-header:hover {
+            color: #0f3b5c;
+            text-decoration: underline;
+        }
+        .toggle-icon {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        .reflection-answer {
+            background: #f0f3f8;
+            border-left: 4px solid #5b8cbc;
+            padding: 0.8rem 1rem;
+            margin-top: 0.6rem;
+            border-radius: 16px;
+            display: none;
+        }
+        .reflection-answer.show { display: block; }
+        .video-container {
+            display: flex;
+            justify-content: center;
+            margin: 1.5rem 0;
+        }
+        video {
+            max-width: 100%;
+            border-radius: 24px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            border: 1px solid #dce5ef;
+        }
+        hr {
+            margin: 1.5rem 0;
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, #cbdde9, transparent);
+        }
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .nav-center {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .nav-center a, .nav-arrow a {
+            background: #d9e8f5;
+            color: #1e4a6e;
+            padding: 0.4rem 0.9rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+        .nav-center a:hover, .nav-arrow a:hover {
+            background: #bdd4e8;
+        }
+        .nav-center a.active {
+            background: #2b4c7c;
+            color: white;
+        }
+        .nav-arrow {
+            display: flex;
+            gap: 1rem;
+        }
+        .image-row {
+            display: flex;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+        .image-row img {
+            max-width: 100%;
+            height: 400px;
+            width: auto;
+            border-radius: 16px;
+            border: 1px solid #dce5ef;
+        }
+        .matrix-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.5rem 0;
+        }
+        .matrix {
+            display: inline-block;
+            background: white;
+            padding: 0.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        .matrix table {
+            border-collapse: collapse;
+            margin: 0 auto;
+        }
+        .matrix td {
+            border: 1px solid #aaa;
+            padding: 0.5rem 0.8rem;
+            text-align: center;
+            font-family: monospace;
+            font-size: 1rem;
+        }
+        .arrow {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2b4c7c;
+        }
+        .matrix-caption {
+            text-align: center;
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            color: #4a627a;
+        }
+        sub, sup {
+            font-size: 0.75rem;
+        }
+        @media (max-width: 700px) {
+            .container { padding: 1.2rem; }
+            h1 { font-size: 1.6rem; }
+            h2 { font-size: 1.3rem; }
+            .nav-center a { padding: 0.3rem 0.7rem; font-size: 0.8rem; }
+            .image-row img {
+                height: auto;
+                max-height: 300px;
+            }
+            .matrix td { padding: 0.3rem 0.5rem; }
+            .arrow { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Верхняя навигация -->
+    <div class="nav">
+        <div class="nav-arrow">
+            <a href="3.html">← Предыдущая</a>
+        </div>
+        <div class="nav-center">
+            <a href="index.html">Главная</a>
+            <a href="1.html">1</a>
+            <a href="2.html">2</a>
+            <a href="3.html">3</a>
+            <a href="4.html" class="active">4</a>
+            <a href="5.html">5</a>
+            <a href="6.html">6</a>
+            <a href="7.html">7</a>
+            <a href="8.html">8</a>
+        </div>
+        <div class="nav-arrow">
+            <a href="5.html">Следующая →</a>
+        </div>
+    </div>
+
+    <h1>Гравитационная сортировка</h1>
+    
+    <div class="card task-text">
+        <div class="badge">📋 Условие задачи</div>
+        <p><strong>Ограничение по времени:</strong> 2 секунды</p>
+        <p>Алгоритм гравитационной сортировки позволяет упорядочить массив целых неотрицательных чисел. Для сортировки чисел используется набор стержней и бусинок. Рассмотрим алгоритм сортировки массива целых неотрицательных чисел [a<sub>1</sub>, a<sub>2</sub>, ..., a<sub>n</sub>]. Если данные числа могут достигать значения n, нужно использовать n стержней и a<sub>1</sub> + a<sub>2</sub> + ... + a<sub>n</sub> бусинок. Наденем по одной бусинке на самые левые a<sub>1</sub> стержней, они представляют значение a<sub>1</sub>. Затем наденем по одной бусинке на самые левые a<sub>2</sub> стержней, разместив их во втором ряду, над первым рядом бусинок. При этом, если a<sub>2</sub> > a<sub>1</sub>, то некоторые бусинки второго ряда окажутся как бы висящими в воздухе, они не будут опираться на бусинки нижнего ряда. Затем на самых левых a<sub>3</sub> стержнях в третьем ряду разместим a<sub>3</sub> бусинок, часть из них также может не опираться ни на какие предыдущие бусинки и т.д. После того, как все бусинки будут размещены, они начинают двигаться по стержням вниз. Когда движение завершится, количество бусинок в каждом ряду будет равно значениям упорядоченного массива.</p>
+        <p>Будем считать, что все бусинки двигаются одновременно. За секунду одна бусинка сползает на один ряд вниз, если в ряду ниже пусто или находится бусинка, которая также спускается вниз. На рисунках показано начальное расположение бусинок для массива [2, 4, 1, 5, 3] и состояние через 1, 2 и 3 секунды.</p>
+        <div class="image-row">
+            <img src="4.png" alt="Иллюстрация гравитационной сортировки">
+        </div>
+        <p>Для каждого стержня определите время, необходимое для того, чтобы на этом стержне все бусинки закончили движение. В данном примере на первом стержне бусинки будут неподвижны, на втором стержне они закончат движение через одну секунду, на третьем и четвёртом стержнях — через две секунды, на пятом стержне — через три секунды.</p>
+
+        <p><strong>Формат входных данных</strong><br>
+        Первая строка входных данных содержит число n (1 ≤ n ≤ 10<sup>5</sup>) — количество сортируемых чисел и количество стержней (то есть максимальное значение одного числа). Следующие n строк содержат по одному числу a<sub>i</sub> (0 ≤ a<sub>i</sub> ≤ n) — значения упорядочиваемых чисел (начальные значения числа бусинок в каждом ряду).</p>
+
+        <p><strong>Формат выходных данных</strong><br>
+        Для каждого из n стержней слева направо программа должна вывести одно число — количество секунд, через которое на данном стержне бусинки прекратят движение.</p>
+    </div>
+
+    <!-- Наводящие вопросы к математической формализации -->
+    <div class="card">
+        <div class="badge">🔍 Вопросы, подводящие к математической формализации</div>
+        <ol>
+            <li>Как представить начальное расположение бусинок в виде матрицы?</li>
+            <li>Что означает процесс «падения» бусинок на языке этой матрицы? Как переформулировать правило одновременного движения?</li>
+            <li>Как описать один шаг алгоритма с помощью матрицы?</li>
+            <li>Сколько времени потребуется конкретной бусинке, чтобы достичь своего конечного положения?</li>
+        </ol>
+    </div>
+
+    <!-- Математическая формализация (исправленная: нижние индексы, формула a_(i+1,j)-a_(i,j)=1) -->
+    <div class="card math-block">
+        <div class="badge">📐 Математическая формализация</div>
+        <p>Математическим отображением условия данной задачи является матрица <em>B</em> размера <em>m × n</em> (строки соответствуют элементам массива, столбцы — стержням), заполненная 0 и 1, где 1 — есть бусинка, 0 — нет бусинки. Каждая строка <em>i</em> содержит ровно <em>a<sub>i</sub></em> единиц в первых <em>a<sub>i</sub></em> столбцах.</p>
+        <p>Алгоритм сортировки звучит так: начинаем с верхней строки. Для каждого столбца <em>j</em> и для каждой строки <em>i</em> (от 1 до <em>n-1</em>) проверяем условие: если <em>a<sub>i+1,j</sub> - a<sub>i,j</sub> = 1</em>, то в ячейку <em>a<sub>i+1,j</sub></em> записывается 1, а <em>a<sub>i,j</sub></em> обнуляется. Это соответствует перемещению бусинки на один шаг вниз.</p>
+        <p>На рисунке показан пример для массива [2,4,1,5,3] (строки соответствуют a<sub>1</sub>…a<sub>5</sub> снизу вверх). Слева — начальная матрица, справа — состояние после одного шага:</p>
+        <div class="matrix-container">
+            <div class="matrix">
+                <table>
+                    <tr><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+                    <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+                    <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+                    <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+                    <tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+                </table>
+                <div class="matrix-caption">Начальная матрица</div>
+            </div>
+            <div class="arrow">→</div>
+            <div class="matrix">
+                <table>
+                    <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+                    <tr><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+                    <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+                    <tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+                    <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+                </table>
+                <div class="matrix-caption">После первого шага</div>
+            </div>
+        </div>
+        <p>Процесс повторяется до полной стабилизации. Время для стержня <em>j</em> равно количеству шагов, за которое последняя (самая верхняя) бусинка опустится в своё финальное положение.</p>
+    </div>
+
+    <h2>📝 Подготовительные задания</h2>
+    <div class="card">
+        <ol>
+            <li><strong>Построение матрицы.</strong> Для массива [7, 1, 2, 5, 3, 4] нарисуйте соответствующую матрицу</li>
+            <li><strong>Эмуляция падения.</strong> Возьмите матрицу из предыдущего пункта и промоделируйте один шаг одновременного падения (все бусинки двигаются). Сколько единиц переместилось?</li>
+            <li><strong>Финальная конфигурация.</strong> После завершения падения, что можно сказать о расположении единиц в каждом столбце?</li>
+            <li><strong>Связь с ответом.</strong> Для примера [7, 1, 2, 5, 3, 4] вычислите для каждого стержня j количество чисел, не меньших j.</li>
+            <li><strong>Общая формула.</strong> Сформулируйте, как за вычислить ответ для всех стержней, зная исходный массив a<sub>i</sub>.</li>
+        </ol>
+    </div>
+
+    <h2>🎬 Анимация частного случая</h2>
+    <div class="card">
+        <p>Ключевая идея алгоритма решения: если в ряду по номером i единиц больше, чем во всех рядах выше (с индексами большие i), то в этом ряду некоторые из бусинок будут самыми верхними в своих стержнях. Эти элементы будем называть рекордами.</p>
+        <div class="video-container">
+            <video height="300" controls style="border-radius: 20px; display: block; margin: 0 auto;">
+                <source src="video/4.mp4" type="video/mp4">
+                Ваш браузер не поддерживает тег видео. <a href="4.mp4">Скачайте видео</a> для просмотра.
+            </video>
+        </div>
+    </div>
+
+    <h2>💻 Программная реализация</h2>
+    <div class="card">
+        <div class="centered">
+            <a href="program/4.cc" class="file-link" download="4.cc">📥 Скачать решение</a>
+        </div>
+    </div>
+
+    <h2>🔄 Вопросы для рефлексии</h2>
+    <div class="card">
+        <p><em>Нажмите на вопрос, чтобы увидеть размышления и ответ.</em></p>
+
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>1.</strong> Какие идеи из предыдущих задач («Рассади болельщиков» и «Сериал») вы применили здесь?
+            </div>
+            <div class="reflection-answer">Из первой задачи — префиксные суммы и локальный перебор. Из второй — префиксные и суффиксные минимумы (или максимумы). Здесь они объединены.</div>
+        </div>
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>2.</strong> Что нового вы узнали при решении задачи о гравитационной сортировке?
+            </div>
+            <div class="reflection-answer">Как анализировать процесс падения частиц, используя матричное представление и независимость столбцов, а также как связать количество единиц в столбце с ответом.</div>
+        </div>
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>3.</strong> Какие трудности возникли при реализации?
+            </div>
+            <div class="reflection-answer">Правильное понимание одновременного перемещения бусинок и перевод условия "бусинка падает, если внизу пусто" в математическую формулу. Также вычисление ответа без явного моделирования.</div>
+        </div>
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>4.</strong> Почему важно, что числа неотрицательны? Изменилось бы решение, если бы они могли быть отрицательными?
+            </div>
+            <div class="reflection-answer">Неотрицательность гарантирует, что матрица строится из единиц в левых столбцах. При отрицательных числах понятие «падение» теряет смысл.</div>
+        </div>
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>5.</strong> Как проверить, что найденный ответ соответствует времени остановки на каждом стержне?
+            </div>
+            <div class="reflection-answer">Можно промоделировать процесс вручную для небольшого массива, например, для [2,4,1,5,3] и сравнить с полученными числами (0,1,2,2,3).</div>
+        </div>
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>6.</strong> Как изменится задача, если n не равно максимальному значению a_i?
+            </div>
+            <div class="reflection-answer">В условии сказано, что n — это и количество стержней, и максимальное значение числа. Поэтому так и должно быть. Если бы числа могли быть больше n, то потребовалось бы больше стержней.</div>
+        </div>
+    </div>
+
+    <hr>
+    <!-- Нижняя навигация -->
+    <div class="nav">
+        <div class="nav-arrow">
+            <a href="3.html">← Предыдущая</a>
+        </div>
+        <div class="nav-center">
+            <a href="index.html">Главная</a>
+            <a href="1.html">1</a>
+            <a href="2.html">2</a>
+            <a href="3.html">3</a>
+            <a href="4.html" class="active">4</a>
+            <a href="5.html">5</a>
+            <a href="6.html">6</a>
+            <a href="7.html">7</a>
+            <a href="8.html">8</a>
+        </div>
+        <div class="nav-arrow">
+            <a href="5.html">Следующая →</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleAnswer(headerElement, targetClass) {
+        let nextElem = headerElement.nextElementSibling;
+        while (nextElem && !nextElem.matches(targetClass)) nextElem = nextElem.nextElementSibling;
+        if (nextElem) {
+            nextElem.classList.toggle('show');
+            let iconSpan = headerElement.querySelector('.toggle-icon');
+            if (iconSpan) iconSpan.textContent = nextElem.classList.contains('show') ? '▼' : '▶';
+        }
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Методическая разработка | Сериал (Задача 2)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #eef2f5;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            line-height: 1.5;
+            color: #1e2a3e;
+            padding: 2rem 1rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.12);
+            padding: 2rem 2rem 2.5rem 2rem;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1e3c72, #2b4c7c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+            border-left: 5px solid #2b4c7c;
+            padding-left: 1rem;
+        }
+        h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin: 1.8rem 0 1rem 0;
+            color: #0f3b5c;
+            border-left: 4px solid #5b8cbc;
+            padding-left: 1rem;
+        }
+        .card {
+            background: #f8fafc;
+            border-radius: 24px;
+            padding: 1.2rem 1.8rem;
+            margin: 1.2rem 0;
+            border: 1px solid #e2edf7;
+        }
+        .badge {
+            background: #d9e8f5;
+            color: #1e4a6e;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            display: inline-block;
+            margin-bottom: 0.8rem;
+        }
+        .task-text {
+            background: #fefce8;
+            border-left: 5px solid #eab308;
+        }
+        .math-block {
+            background: #e3f0fa;
+            border-left: 5px solid #2b4c7c;
+            margin: 1.2rem 0;
+        }
+        .math-block .badge {
+            background: #c4d9f0;
+            color: #1e4a6e;
+        }
+        .file-link {
+            display: inline-block;
+            background: #2b4c7c;
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .file-link:hover {
+            background: #1e3c72;
+        }
+        .centered {
+            text-align: center;
+            margin: 1rem 0 0.5rem 0;
+        }
+        .answer {
+            background: #e6f7ec;
+            border-left: 4px solid #2c7a4b;
+            padding: 0.8rem 1rem;
+            margin-top: 0.6rem;
+            border-radius: 16px;
+            display: none;
+        }
+        .answer.show { display: block; }
+        .question-item, .reflection-item {
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #e2edf7;
+            padding-bottom: 0.8rem;
+        }
+        .question-header, .reflection-header {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 600;
+            color: #1e4a6e;
+            user-select: none;
+        }
+        .question-header:hover, .reflection-header:hover {
+            color: #0f3b5c;
+            text-decoration: underline;
+        }
+        .toggle-icon {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        .reflection-answer {
+            background: #f0f3f8;
+            border-left: 4px solid #5b8cbc;
+            padding: 0.8rem 1rem;
+            margin-top: 0.6rem;
+            border-radius: 16px;
+            display: none;
+        }
+        .reflection-answer.show { display: block; }
+        .video-container {
+            display: flex;
+            justify-content: center;
+            margin: 1.5rem 0;
+        }
+        video {
+            max-width: 100%;
+            border-radius: 24px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            border: 1px solid #dce5ef;
+        }
+        hr {
+            margin: 1.5rem 0;
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, #cbdde9, transparent);
+        }
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .nav-center {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .nav-center a, .nav-arrow a {
+            background: #d9e8f5;
+            color: #1e4a6e;
+            padding: 0.4rem 0.9rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+        .nav-center a:hover, .nav-arrow a:hover {
+            background: #bdd4e8;
+        }
+        .nav-center a.active {
+            background: #2b4c7c;
+            color: white;
+        }
+        .nav-arrow {
+            display: flex;
+            gap: 1rem;
+        }
+        sub, sup {
+            font-size: 0.75rem;
+        }
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 1rem 0;
+}
+th, td {
+    border: 1px solid #aaa;
+    padding: 8px 12px;
+    text-align: center;
+}
+th {
+    background-color: #e2edf7;
+}
+        @media (max-width: 700px) {
+            .container { padding: 1.2rem; }
+            h1 { font-size: 1.6rem; }
+            h2 { font-size: 1.3rem; }
+            .nav-center a { padding: 0.3rem 0.7rem; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Верхняя навигация -->
+    <div class="nav">
+        <div class="nav-arrow">
+            <a href="1.html">← Предыдущая</a>
+        </div>
+        <div class="nav-center">
+            <a href="index.html">Главная</a>
+            <a href="1.html">1</a>
+            <a href="2.html" class="active">2</a>
+            <a href="3.html">3</a>
+            <a href="4.html">4</a>
+            <a href="5.html">5</a>
+            <a href="6.html">6</a>
+            <a href="7.html">7</a>
+            <a href="8.html">8</a>
+        </div>
+        <div class="nav-arrow">
+            <a href="3.html">Следующая →</a>
+        </div>
+    </div>
+
+    <h1>Сериал</h1>
+    
+    <div class="card task-text">
+        <div class="badge">📋 Условие задачи</div>
+        <p><strong>Ограничение по времени:</strong> 2 секунды</p>
+        <p>В свободное от учебы время Даша очень любит смотреть мультсериалы, снятые по комиксам. Она уже выбрала мультсериал для просмотра, но есть одна проблема. Достаточно часто в экранизациях комиксов серии снимают не последовательно по хронологии событий, а в каком-то странном порядке. Чтобы избавить себя от путаницы, Даша решила, что выберет и посмотрит ровно три серии, причем так, чтобы номера этих серий шли в возрастающем порядке и годы, в которые происходят события в сериях, тоже шли в возрастающем порядке. Для каждой серии известно, в каком году происходят события этой серии.</p>
+        <p>Помогите Даше найти три подходящие серии для просмотра.</p>
+
+        <p><strong>Формат входных данных</strong><br>
+        В первой строке входных данных записано единственное целое число <em>N</em> — количество серий (3 ≤ <em>N</em> ≤ 10<sup>5</sup>).<br>
+        В каждой из следующих <em>N</em> строк записано по одному целому числу — год, в который происходят события очередной серии (каждый год является целым числом от 1 до 10<sup>9</sup> включительно).</p>
+
+        <p><strong>Формат выходных данных</strong><br>
+        Программа должна вывести три целых числа <em>i</em>, <em>j</em>, <em>k</em> (1 ≤ <em>i</em> &lt; <em>j</em> &lt; <em>k</em> ≤ <em>N</em>) — номера искомых трех серий.<br>
+        Если ответов несколько, выведите любой из них. Если ответа не существует, выведите одно число ноль.</p>
+    </div>
+
+    <!-- Наводящие вопросы к математической формализации -->
+    <div class="card">
+        <div class="badge">🔍 Вопросы, подводящие к математической формализации</div>
+        <ol>
+            <li>Что означает условие «номера серий идут в возрастающем порядке, и годы событий тоже идут в возрастающем порядке» в терминах индексов и значений массива?</li>
+            <li>Если перебирать все возможные тройки индексов, сколько операций потребуется при N = 10<sup>5</sup>? Почему такой перебор недопустим?</li>
+            <li>Пусть зафиксирован средний индекс j. Какие два условия должны выполняться для индексов i и k?</li>
+            <li>Если для каждого j мы знаем минимальное значение среди a<sub>1</sub>…a<sub>j-1</sub> и максимальное среди a<sub>j+1</sub>…a<sub>N</sub>, как это поможет найти искомую тройку?</li>
+            <li>Какие структуры и алгоритм позволят решить задачу?</li>
+        </ol>
+    </div>
+
+<div class="card math-block">
+        <div class="badge">📐 Математическая формализация</div>
+        <p>Из последовательности чисел a<sub>1</sub>, a<sub>2</sub>, …, a<sub>N</sub> найти индексы i &lt; j &lt; k такие, что a<sub>i</sub> &lt; a<sub>j</sub> &lt; a<sub>k</sub></p>
+        <p>Это классическая задача поиска возрастающей подпоследовательности длины 3.</p>
+        <p><strong>Достаточное условие существования:</strong><br>
+        Если для некоторого j выполнены оба неравенства:</p>
+            min(a<sub>1</sub>…a<sub>j-1</sub>) &lt; a<sub>j</sub>   
+   a<sub>j</sub> &lt; max(a<sub>j+1</sub>…a<sub>N</sub>)
+        <p>то тройка существует. При этом в качестве i можно взять индекс, на котором достигается минимум слева, а в качестве k — индекс максимума справа.</p>
+           </div>
+        <h2>📝 Подготовительные задания</h2>
+     <div class="card">
+        <p><strong>Дан массив годов серий:</strong></p>
+        <div class="code-block">
+            [1805, 1802, 1808, 1801, 1809, 1803, 1807, 1804]
+        </div>
+        <ol>
+            <li>Выпишите все тройки индексов (i, j, k) с i &lt; j &lt; k, для которых a<sub>i</sub> &lt; a<sub>j</sub> &lt; a<sub>k</sub>.</li>
+            <li>Сколько всего таких троек? Можно ли их найти полным перебором за приемлемое время, если N станет 10<sup>5</sup>?</li>
+            <li>Для каждого j от 2 до N-1 найдите:
+                <ul>
+                    <li>минимальное значение среди элементов слева от j,</li>
+                    <li>максимальное значение среди элементов справа от j.</li>
+                </ul>
+                Заполните таблицу (одна строка заполнена в качестве примера):
+            </li>
+        </ol>
+
+        <table>
+            <thead>
+                <tr><th>j</th><th>a<sub>j</sub></th><th>min слева</th><th>max справа</th><th>Условие min &lt; a<sub>j</sub> &lt; max ?</th></tr>
+            </thead>
+            <tbody>
+                <!-- Строка для j=2: пустая (пример не заполнен) -->
+                <tr><td>2</td><td>1802</td><td>—</td><td>—</td><td>—</td></tr>
+                <!-- Строка для j=3: ЗАПОЛНЕНА как пример -->
+                <tr><td>3</td><td>1808</td><td>1802</td><td>1809</td><td>✓ (1802&lt;1808&lt;1809) → подходит!</td></tr>
+                <!-- Остальные строки пустые -->
+                <tr><td>4</td><td>1801</td><td>—</td><td>—</td><td>—</td></tr>
+                <tr><td>5</td><td>1809</td><td>—</td><td>—</td><td>—</td></tr>
+                <tr><td>6</td><td>1803</td><td>—</td><td>—</td><td>—</td></tr>
+                <tr><td>7</td><td>1807</td><td>—</td><td>—</td><td>—</td></tr>
+            </tbody>
+        </table>
+
+        <ol start="4">
+            <li>Используя таблицу (и достраивая остальные строки самостоятельно), найдите хотя бы один индекс j, подходящий для построения тройки. Определите соответствующие i и k.</li>
+            <li>Опишите алгоритм, который решает задачу за один проход по массиву без хранения всех троек. Какие дополнительные массивы (или переменные) потребуются?</li>
+                    </ol>
+    </div>
+
+   
+    <h2>🎬 Анимация частного случая</h2>
+    <div class="card">
+        <p>Наглядная демонстрация поиска возрастающей тройки с помощью префиксных минимумов и суффиксных максимумов. Видео иллюстрирует работу алгоритма на небольшом массиве.</p>
+        <div class="video-container">
+            <video height="300" controls style="border-radius: 20px; display: block; margin: 0 auto;">
+                <source src="video/2.mp4" type="video/mp4">
+                Ваш браузер не поддерживает тег видео. <a href="serial_demo.mp4">Скачайте видео</a> для просмотра.
+            </video>
+        </div>
+    </div>
+
+    <h2>💻 Программная реализация</h2>
+    <div class="card">
+        <div class="centered">
+            <a href="program/2.cc" class="file-link" download="2.cc">📥 Скачать решение</a>
+        </div>
+    </div>
+
+    <h2>🔄 Вопросы для рефлексии</h2>
+    <div class="card">
+        <p><em>Нажмите на вопрос, чтобы увидеть размышления и ответ.</em></p>
+
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>1.</strong> Какие идеи из первой задачи («Рассади болельщиков») вы использовали?
+            </div>
+            <div class="reflection-answer">Идею префиксных вычислений. В первой задаче это были префиксные суммы, здесь — префиксные минимумы и суффиксные максимумы. Обе задачи требуют предварительной обработки массива для быстрых запросов.</div>
+        </div>
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>2.</strong> Что нового вы узнали, решая эту задачу?
+            </div>
+            <div class="reflection-answer">Комбинацию префиксных и суффиксных структур, фиксацию среднего элемента для уменьшения размерности перебора, работу с индексами и строгими неравенствами.</div>
+        </div>
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>3.</strong> Какие трудности возникли при реализации?
+            </div>
+            <div class="reflection-answer">Понимание необходимости суффиксного максимума (а не просто максимума справа), правильное восстановление индексов <em>i</em> и <em>k</em> (чтобы они точно были слева и справа от <em>j</em>), обработка случая, когда ответа нет.</div>
+        </div>
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>4.</strong> Почему метод с фиксацией j работает быстрее, чем перебор всех i, j, k?
+            </div>
+            <div class="reflection-answer">Потому что для каждого <em>j</em> проверка происходит за O(1) после предвычисления, и общее время O(N). Полный перебор троек дал бы O(N³).</div>
+        </div>
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>5.</strong> Как проверить, что найденная тройка действительно удовлетворяет условию?
+            </div>
+            <div class="reflection-answer">Достаточно убедиться, что a[i] < a[j] и a[j] < a[k]. Благодаря построению префиксных минимумов и суффиксных максимумов эти неравенства гарантированы по построению.</div>
+        </div>
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>6.</strong> Как изменится решение, если нужно найти возрастающую тройку в массиве вещественных чисел?
+            </div>
+            <div class="reflection-answer">Алгоритм останется тем же, только сравнения будут для вещественных чисел. Нужно учитывать погрешности при равенстве (например, использовать <code>abs(a - b) < eps</code> для равенства).</div>
+        </div>
+    </div>
+
+    <hr>
+    <!-- Нижняя навигация -->
+    <div class="nav">
+        <div class="nav-arrow">
+            <a href="1.html">← Предыдущая</a>
+        </div>
+        <div class="nav-center">
+            <a href="index.html">Главная</a>
+            <a href="1.html">1</a>
+            <a href="2.html" class="active">2</a>
+            <a href="3.html">3</a>
+            <a href="4.html">4</a>
+            <a href="5.html">5</a>
+            <a href="6.html">6</a>
+            <a href="7.html">7</a>
+            <a href="8.html">8</a>
+        </div>
+        <div class="nav-arrow">
+            <a href="3.html">Следующая →</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleAnswer(headerElement, targetClass) {
+        let nextElem = headerElement.nextElementSibling;
+        while (nextElem && !nextElem.matches(targetClass)) nextElem = nextElem.nextElementSibling;
+        if (nextElem) {
+            nextElem.classList.toggle('show');
+            let iconSpan = headerElement.querySelector('.toggle-icon');
+            if (iconSpan) iconSpan.textContent = nextElem.classList.contains('show') ? '▼' : '▶';
+        }
+    }
+</script>
+</body>
+</html>

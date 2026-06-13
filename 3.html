@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Методическая разработка | Перекошенное разбиение (Задача 3)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #eef2f5;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            line-height: 1.5;
+            color: #1e2a3e;
+            padding: 2rem 1rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.12);
+            padding: 2rem 2rem 2.5rem 2rem;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1e3c72, #2b4c7c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+            border-left: 5px solid #2b4c7c;
+            padding-left: 1rem;
+        }
+        h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin: 1.8rem 0 1rem 0;
+            color: #0f3b5c;
+            border-left: 4px solid #5b8cbc;
+            padding-left: 1rem;
+        }
+        .card {
+            background: #f8fafc;
+            border-radius: 24px;
+            padding: 1.2rem 1.8rem;
+            margin: 1.2rem 0;
+            border: 1px solid #e2edf7;
+        }
+        .badge {
+            background: #d9e8f5;
+            color: #1e4a6e;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            display: inline-block;
+            margin-bottom: 0.8rem;
+        }
+        .task-text {
+            background: #fefce8;
+            border-left: 5px solid #eab308;
+        }
+        .math-block {
+            background: #e3f0fa;
+            border-left: 5px solid #2b4c7c;
+            margin: 1.2rem 0;
+        }
+        .math-block .badge {
+            background: #c4d9f0;
+            color: #1e4a6e;
+        }
+        .file-link {
+            display: inline-block;
+            background: #2b4c7c;
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .file-link:hover {
+            background: #1e3c72;
+        }
+        .centered {
+            text-align: center;
+            margin: 1rem 0 0.5rem 0;
+        }
+        .answer {
+            background: #e6f7ec;
+            border-left: 4px solid #2c7a4b;
+            padding: 0.8rem 1rem;
+            margin-top: 0.6rem;
+            border-radius: 16px;
+            display: none;
+        }
+        .answer.show { display: block; }
+        .question-item, .reflection-item {
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #e2edf7;
+            padding-bottom: 0.8rem;
+        }
+        .question-header, .reflection-header {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 600;
+            color: #1e4a6e;
+            user-select: none;
+        }
+        .question-header:hover, .reflection-header:hover {
+            color: #0f3b5c;
+            text-decoration: underline;
+        }
+        .toggle-icon {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        .reflection-answer {
+            background: #f0f3f8;
+            border-left: 4px solid #5b8cbc;
+            padding: 0.8rem 1rem;
+            margin-top: 0.6rem;
+            border-radius: 16px;
+            display: none;
+        }
+        .reflection-answer.show { display: block; }
+        .video-container {
+            display: flex;
+            justify-content: center;
+            margin: 1.5rem 0;
+        }
+        video {
+            max-width: 100%;
+            border-radius: 24px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            border: 1px solid #dce5ef;
+        }
+        hr {
+            margin: 1.5rem 0;
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, #cbdde9, transparent);
+        }
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .nav-center {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .nav-center a, .nav-arrow a {
+            background: #d9e8f5;
+            color: #1e4a6e;
+            padding: 0.4rem 0.9rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+        .nav-center a:hover, .nav-arrow a:hover {
+            background: #bdd4e8;
+        }
+        .nav-center a.active {
+            background: #2b4c7c;
+            color: white;
+        }
+        .nav-arrow {
+            display: flex;
+            gap: 1rem;
+        }
+        sub, sup {
+            font-size: 0.75rem;
+        }
+        @media (max-width: 700px) {
+            .container { padding: 1.2rem; }
+            h1 { font-size: 1.6rem; }
+            h2 { font-size: 1.3rem; }
+            .nav-center a { padding: 0.3rem 0.7rem; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Верхняя навигация -->
+    <div class="nav">
+        <div class="nav-arrow">
+            <a href="2.html">← Предыдущая</a>
+        </div>
+        <div class="nav-center">
+            <a href="index.html">Главная</a>
+            <a href="1.html">1</a>
+            <a href="2.html">2</a>
+            <a href="3.html" class="active">3</a>
+            <a href="4.html">4</a>
+            <a href="5.html">5</a>
+            <a href="6.html">6</a>
+            <a href="7.html">7</a>
+            <a href="8.html">8</a>
+        </div>
+        <div class="nav-arrow">
+            <a href="4.html">Следующая →</a>
+        </div>
+    </div>
+
+    <h1>Перекошенное разбиение</h1>
+    
+    <div class="card task-text">
+        <div class="badge">📋 Условие задачи</div>
+        <p><strong>Ограничение по времени:</strong> 1 секунда</p>
+        <p><strong>Ограничение по памяти:</strong> 512 мегабайт</p>
+        <p>Дан массив [a<sub>1</sub>, a<sub>2</sub>, …, a<sub>n</sub>], состоящий из неотрицательных целых чисел.</p>
+        <p>Рассмотрим разбиение массива на k непустых отрезков подряд идущих элементов. Назовем <strong>перекосом</strong> разбиения разность между максимальной и минимальной суммой чисел в отрезках разбиения. Требуется найти максимальный перекос разбиения данного массива на k подотрезков.</p>
+        <p>Например, если массив равен [2, 1, 3, 4], то у разбиения [2, 1, 3][4] перекос равен 6 − 4 = 2, у разбиения [2, 1][3, 4] перекос равен 7 − 3 = 4, а у разбиения [2][1, 3, 4] перекос равен 8 − 2 = 6. Последний вариант является оптимальным среди всех разбиений массива на два непустых отрезка.</p>
+
+        <p><strong>Формат входных данных</strong><br>
+        Первая строка содержит два целых числа n и k (2 ≤ k ≤ n ≤ 300 000) — длину массива и количество подотрезков, соответственно.<br>
+        Вторая строка содержит n целых чисел a<sub>i</sub> (0 ≤ a<sub>i</sub> ≤ 10<sup>9</sup>) — элементы массива.</p>
+
+        <p><strong>Формат выходных данных</strong><br>
+        Выведите одно число — максимальный перекос разбиения данного массива на k отрезков.</p>
+    </div>
+
+    <!-- ========= НАВОДЯЩИЕ ВОПРОСЫ (ДОБАВЛЕНЫ) ========= -->
+    <div class="card">
+        <div class="badge">🔍 Вопросы, подводящие к математической формализации</div>
+        <ol>
+            <li>Если мы разбиваем массив на k отрезков, какой из отрезков, скорее всего, будет иметь максимальную сумму? А какой — минимальную? Почему?</li>
+            <li>При фиксированном k и неотрицательных числах, как можно «искусственно» увеличить перекос? Какие отрезки стоит сделать очень большими, а какие — очень маленькими?</li>
+            <li>Пусть мы выделили один «длинный» отрезок, который даст максимальную сумму, а все остальные k−1 отрезков состоят из одного элемента. Что нужно знать, чтобы быстро вычислить сумму длинного отрезка?</li>
+            <li>Для минимизации суммы отдельного отрезка (чтобы получить минимальную сумму среди всех отрезков) выгодно брать отрезок из одного элемента — самого маленького элемента массива. Но может ли этот элемент оказаться внутри длинного отрезка? Как это влияет на перекос?</li>
+            <li>Сколько принципиально разных случаев расположения длинного отрезка (того, что даёт максимум) относительно остальных нужно рассмотреть? Перечислите их.</li>
+            <li>Как использовать префиксные суммы и предвычисленные минимумы/максимумы на суффиксах, чтобы быстро проверить каждый возможный вариант?</li>
+        </ol>
+    </div>
+
+    <!-- ========= МАТЕМАТИЧЕСКАЯ ФОРМАЛИЗАЦИЯ (ДОПОЛНЕНА) ========= -->
+    <div class="card math-block">
+        <div class="badge">📐 Математическая формализация</div>
+        <p>Дан массив неотрицательных целых чисел a[1..n]. Требуется разбить его на k непустых подотрезков подряд идущих элементов. Пусть суммы элементов этих отрезков равны S<sub>1</sub>, S<sub>2</sub>, ..., S<sub>k</sub>. Перекосом разбиения назовём величину max(S<sub>1</sub>,...,S<sub>k</sub>) − min(S<sub>1</sub>,...,S<sub>k</sub>). Необходимо найти максимально возможное значение перекоса.</p>
+        <p><strong>Ключевое наблюдение:</strong> так как все a<sub>i</sub> ≥ 0, увеличение длины отрезка не уменьшает его сумму. Поэтому для максимизации перекоса выгодно сделать <em>один отрезок как можно длиннее</em> (чтобы получить максимальную сумму), а все остальные k−1 отрезков — <em>как можно короче</em>, а именно состоящими из одного элемента (самые маленькие возможные суммы).</p>
+                <p>Таким образом, задача сводится к перебору <strong>трёх возможных конфигураций</strong> расположения «длинного» отрезка (длины n−k+1) и k−1 одиночных элементов:</p>
+        <ol>
+            <li><strong>Длинный отрезок в начале.</strong> Тогда первые n−k+1 элементов образуют один отрезок , а последние k−1 элементов — одиночные отрезки.</li>
+            <li><strong>Длинный отрезок в конце.</strong> Последние n−k+1 элементов — один отрезок, а первые k−1 элементов — одиночные. </li>
+            <li><strong>Длинный отрезок в середине.</strong> Выбираем позицию <em>p</em> (1 ≤ p ≤ k−1) такую, что слева от длинного отрезка p одиночных элементов, справа (k−1−p) одиночных. </li>
+        </ol>
+    </div>
+
+    <!-- ========= ПОДГОТОВИТЕЛЬНЫЕ ЗАДАНИЯ (ДОБАВЛЕНЫ) ========= -->
+    <h2>📝 Подготовительные задания</h2>
+    <div class="card">
+        <p><strong>Дан массив:</strong> <code>[5, 1, 3, 0, 4, 2]</code> (все числа неотрицательные).</p>
+        <ol>
+            <li>Вычислите сумму всех элементов и проверьте, как она соотносится с длиной массива n=6.</li>
+            <li>Пусть k = 3 (нужно разбить на 3 отрезка). Вручную переберите все возможные разбиения на 3 непустых отрезка. Найдите перекос для каждого. Определите максимальный перекос.</li>
+            <li>Для k = 3 постройте конфигурацию, где один отрезок длинный (длина n−k+1 = 4), а остальные — одиночные. Сколько существует таких разбиений (с учётом положения длинного отрезка)? Вычислите перекос для каждого из них. Сравните с ответом из п.2.</li>
+            <li>Для k = 4 (n−k+1 = 3). Переберите все возможные позиции длинного отрезка (в начале, в середине с одним одиночным слева и одним справа, в конце). Для каждого варианта вычислите сумму длинного отрезка и минимум среди одиночных. Найдите максимальный перекос.</li>
+            <li>Как бы вы реализовали вычисление минимума среди одиночных элементов, когда длинный отрезок находится в середине, используя предвычисленные массивы <code>min_prefix</code> и <code>min_suffix</code>?</li>
+            <li>Сформулируйте общий алгоритм решения для произвольных n, k на основе идей, выявленных в заданиях.</li>
+        </ol>
+    </div>
+
+    <!-- Анимация и видео (оставлено как было) -->
+    <h2>🎬 Анимация частного случая</h2>
+    <div class="card">
+        <p>Наглядная демонстрация поиска максимального перекоса на примере. Видео показывает, как выбираются положения длинного отрезка и одиночных элементов.</p>
+        <div class="video-container">
+            <video height="300" controls style="border-radius: 20px; display: block; margin: 0 auto;">
+                <source src="video/3.mp4" type="video/mp4">
+                Ваш браузер не поддерживает тег видео. <a href="skew_demo.mp4">Скачайте видео</a> для просмотра.
+            </video>
+        </div>
+    </div>
+
+    <h2>💻 Программная реализация</h2>
+    <div class="card">
+        <div class="centered">
+            <a href="program/3.cc" class="file-link" download="3.cc">📥 Скачать решение</a>
+        </div>
+    </div>
+
+    <h2>🔄 Вопросы для рефлексии</h2>
+    <div class="card">
+        <p><em>Нажмите на вопрос, чтобы увидеть размышления и ответ.</em></p>
+
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>1.</strong> Какие идеи из предыдущих задач («Рассади болельщиков» и «Сериал») вы применили здесь?
+            </div>
+            <div class="reflection-answer">Из первой задачи — префиксные суммы и локальный перебор. Из второй — префиксные и суффиксные минимумы (или максимумы). Здесь они объединены.</div>
+        </div>
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>2.</strong> Что нового вы узнали при решении задачи о перекошенном разбиении?
+            </div>
+            <div class="reflection-answer">Как анализировать задачу на максимум разности сумм, сводя её к нескольким простым случаям, и как использовать предвычисленные минимумы для оставшихся элементов.</div>
+        </div>
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>3.</strong> Какие трудности возникли при реализации?
+            </div>
+            <div class="reflection-answer">Правильная обработка границ массивов, учёт того, что длинный отрезок может быть в начале или в конце, а также вычисление минимумов среди всех элементов вне этого отрезка.</div>
+        </div>
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>4.</strong> Почему важно, что все числа неотрицательны? Изменилось бы решение, если бы они могли быть отрицательными?
+            </div>
+            <div class="reflection-answer">Неотрицательность гарантирует, что увеличение длины отрезка не уменьшает его сумму. При отрицательных числах оптимальная конфигурация могла бы быть иной, и решение усложнилось бы.</div>
+        </div>
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>5.</strong> Как проверить, что найденный ответ действительно соответствует максимальному перекосу?
+            </div>
+            <div class="reflection-answer">Нужно убедиться, что все три рассмотренные конфигурации покрывают все возможные позиции максимума и минимума, и что перебор по всем вариантам даёт глобальный максимум.</div>
+        </div>
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>6.</strong> Как изменится задача, если k может быть равно n (каждый отрезок из одного элемента)?
+            </div>
+            <div class="reflection-answer">Тогда все отрезки — одиночные, перекос равен max(a) − min(a). Наш алгоритм также должен корректно обрабатывать этот крайний случай (длинный отрезок длины n−k+1 = 1).</div>
+        </div>
+    </div>
+
+    <hr>
+    <!-- Нижняя навигация -->
+    <div class="nav">
+        <div class="nav-arrow">
+            <a href="2.html">← Предыдущая</a>
+        </div>
+        <div class="nav-center">
+            <a href="index.html">Главная</a>
+            <a href="1.html">1</a>
+            <a href="2.html">2</a>
+            <a href="3.html" class="active">3</a>
+            <a href="4.html">4</a>
+            <a href="5.html">5</a>
+            <a href="6.html">6</a>
+            <a href="7.html">7</a>
+            <a href="8.html">8</a>
+        </div>
+        <div class="nav-arrow">
+            <a href="4.html">Следующая →</a>
+        </div>
+    </div>
+</div>
+<script>
+    function toggleAnswer(headerElement, targetClass) {
+        let nextElem = headerElement.nextElementSibling;
+        while (nextElem && !nextElem.matches(targetClass)) nextElem = nextElem.nextElementSibling;
+        if (nextElem) {
+            nextElem.classList.toggle('show');
+            let iconSpan = headerElement.querySelector('.toggle-icon');
+            if (iconSpan) iconSpan.textContent = nextElem.classList.contains('show') ? '▼' : '▶';
+        }
+    }
+</script>
+</body>
+</html>

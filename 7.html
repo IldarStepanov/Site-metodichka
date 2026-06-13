@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Методическая разработка | Камни (Задача 7)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #eef2f5;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            line-height: 1.5;
+            color: #1e2a3e;
+            padding: 2rem 1rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.12);
+            padding: 2rem 2rem 2.5rem 2rem;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1e3c72, #2b4c7c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+            border-left: 5px solid #2b4c7c;
+            padding-left: 1rem;
+        }
+        h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin: 1.8rem 0 1rem 0;
+            color: #0f3b5c;
+            border-left: 4px solid #5b8cbc;
+            padding-left: 1rem;
+        }
+        .card {
+            background: #f8fafc;
+            border-radius: 24px;
+            padding: 1.2rem 1.8rem;
+            margin: 1.2rem 0;
+            border: 1px solid #e2edf7;
+        }
+        .badge {
+            background: #d9e8f5;
+            color: #1e4a6e;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            display: inline-block;
+            margin-bottom: 0.8rem;
+        }
+        .task-text {
+            background: #fefce8;
+            border-left: 5px solid #eab308;
+        }
+        .math-block {
+            background: #e3f0fa;
+            border-left: 5px solid #2b4c7c;
+            margin: 1.2rem 0;
+        }
+        .math-block .badge {
+            background: #c4d9f0;
+            color: #1e4a6e;
+        }
+        .file-link {
+            display: inline-block;
+            background: #2b4c7c;
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .file-link:hover {
+            background: #1e3c72;
+        }
+        .centered {
+            text-align: center;
+            margin: 1rem 0 0.5rem 0;
+        }
+        .answer {
+            background: #e6f7ec;
+            border-left: 4px solid #2c7a4b;
+            padding: 0.8rem 1rem;
+            margin-top: 0.6rem;
+            border-radius: 16px;
+            display: none;
+        }
+        .answer.show { display: block; }
+        .question-item, .reflection-item {
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #e2edf7;
+            padding-bottom: 0.8rem;
+        }
+        .question-header, .reflection-header {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 600;
+            color: #1e4a6e;
+            user-select: none;
+        }
+        .question-header:hover, .reflection-header:hover {
+            color: #0f3b5c;
+            text-decoration: underline;
+        }
+        .toggle-icon {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        .reflection-answer {
+            background: #f0f3f8;
+            border-left: 4px solid #5b8cbc;
+            padding: 0.8rem 1rem;
+            margin-top: 0.6rem;
+            border-radius: 16px;
+            display: none;
+        }
+        .reflection-answer.show { display: block; }
+        .video-container {
+            display: flex;
+            justify-content: center;
+            margin: 1.5rem 0;
+        }
+        video {
+            max-width: 100%;
+            border-radius: 24px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            border: 1px solid #dce5ef;
+        }
+        hr {
+            margin: 1.5rem 0;
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, #cbdde9, transparent);
+        }
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .nav-center {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .nav-center a, .nav-arrow a {
+            background: #d9e8f5;
+            color: #1e4a6e;
+            padding: 0.4rem 0.9rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+        .nav-center a:hover, .nav-arrow a:hover {
+            background: #bdd4e8;
+        }
+        .nav-center a.active {
+            background: #2b4c7c;
+            color: white;
+        }
+        .nav-arrow {
+            display: flex;
+            gap: 1rem;
+        }
+        @media (max-width: 700px) {
+            .container { padding: 1.2rem; }
+            h1 { font-size: 1.6rem; }
+            h2 { font-size: 1.3rem; }
+            .nav-center a { padding: 0.3rem 0.7rem; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Верхняя навигация -->
+    <div class="nav">
+        <div class="nav-arrow">
+            <a href="6.html">← Предыдущая</a>
+        </div>
+        <div class="nav-center">
+            <a href="index.html">Главная</a>
+            <a href="1.html">1</a>
+            <a href="2.html">2</a>
+            <a href="3.html">3</a>
+            <a href="4.html">4</a>
+            <a href="5.html">5</a>
+            <a href="6.html">6</a>
+            <a href="7.html" class="active">7</a>
+            <a href="8.html">8</a>
+        </div>
+        <div class="nav-arrow">
+            <a href="8.html">Следующая →</a>
+        </div>
+    </div>
+
+    <h1>Камни</h1>
+    
+    <div class="card task-text">
+        <div class="badge">📋 Условие задачи</div>
+        <p>Перед Бобом выложены в ряд n черных камней, пронумерованных от 1 до n. На i-м камне записано целое число a<sub>i</sub>. Для каждого числа от 1 до n известно, что оно записано ровно на одном камне, иными словами числа a<sub>i</sub> образуют перестановку. Будем называть соседними для i-го камня (i−1)-й и (i+1)-й камни (если они существуют).</p>
+        <p>Боб выполняет следующие n шагов:</p>
+        <ul>
+            <li>На первом шаге Боб выбирает произвольное i от 1 до n и красит i-й камень в белый цвет.</li>
+            <li>На шагах с номерами от 2 до n Боб смотрит на такие черные камни, которые являются соседними для хотя бы одного белого камня, из них он выбирает камень j с минимальным a<sub>j</sub> и красит его в белый цвет.</li>
+        </ul>
+        <p>Несложно заметить, что к концу выполнения всех шагов перед Бобом будут лежать n белых камней.</p>
+        <p>Алиса выбрала q пар значений p<sub>j</sub> и k<sub>j</sub>. Для каждой пары она хочет выяснить, сколько существует различных способов выбрать камень на первом шаге, которые приведут к тому, что камень с номером p<sub>j</sub> станет белым ровно на k<sub>j</sub>-м шаге.</p>
+        <p>Помогите Бобу ответить на q запросов Алисы.</p>
+
+        <p><strong>Формат входных данных</strong><br>
+        Первая строка: числа n (2 ≤ n ≤ 100 000) и q (1 ≤ q ≤ 100 000).<br>
+        Вторая строка: перестановка a<sub>1</sub>, a<sub>2</sub>, ..., a<sub>n</sub> (1 ≤ a<sub>i</sub> ≤ n, все различны).<br>
+        Далее q строк: каждая содержит два целых числа p<sub>j</sub> и k<sub>j</sub> (1 ≤ p<sub>j</sub> ≤ n, 1 ≤ k<sub>j</sub> ≤ n).</p>
+
+        <p><strong>Формат выходных данных</strong><br>
+        Для каждого запроса выведите одно число — количество подходящих стартовых позиций.</p>
+    </div>
+
+    <!-- Наводящие вопросы -->
+    <div class="card">
+        <div class="badge">🔍 Вопросы, подводящие к математической формализации</div>
+        <ol>
+            <li>Как меняется множество белых камней в процессе? Что они образуют?</li>
+            <li>Сформулируйте правило расширения белого отрезка. Как это связано с понятием локального минимума на границе отрезка?</li>
+            <li>Пусть белый отрезок в какой-то момент имеет границы L и R. Какие камни могут быть добавлены следующим?</li>
+            <li>Предположим, что камень p становится белым ровно на шаге k. Какой вид должен иметь белый отрезок в момент, когда p только что покрашен? Чему равны его левая и правая границы? (Рассмотрите два варианта: расширение происходило только влево или только вправо, либо смешанное.)</li>
+            <li>Какое условие на значения a<sub>i</sub> гарантирует, что при старте из некоторой позиции i отрезок будет расти именно в нужную сторону и p окажется на k-м месте? </li>
+            <li>Как, зная перестановку, быстро для каждого p и k определить количество подходящих стартовых позиций i? Какие структуры данных помогут?</li>
+        </ol>
+    </div>
+
+    <!-- Математическая формализация (кратко, с индексами) -->
+    <div class="card math-block">
+        <div class="badge">📐 Математическая формализация (кратко)</div>
+        <p>Пусть выбрана начальная позиция i. Тогда в процессе белые камни всегда образуют непрерывный отрезок [L, R], который на каждом шаге расширяется влево или вправо добавлением соседнего черного камня с минимальным значением a. Это равносильно тому, что на каждом шаге добавляется наименьший из двух кандидатов (L-1 и R+1).</p>
+        <p>Если камень p стал белым на шаге k, то в момент его покраски белый отрезок имеет вид [p - k + 1, p] (расширение только влево) или [p, p + k - 1] (только вправо). Действительно, за k-1 шаг отрезок мог расшириться только в одну сторону, иначе p оказался бы в середине и был бы покрашен раньше.</p>
+        <p><strong>Случай 1: отрезок [p, p+k-1]</strong> (расширение вправо). Рассмотрим позицию m — место максимума значений a на этом отрезке (при равенстве берём любое, но в перестановке все различны). Возможны три подслучая:</p>
+        <ul>
+            <li>Если старт i < m, то максимум a<sub>m</sub> будет добавлен позже p, поэтому p не может стать белым на шаге k. Такие i не подходят.</li>
+            <li>Если i = m, то p становится белым на k-м шаге только в том случае, если a<sub>p</sub> — второй максимум на отрезке и a<sub>p+k</sub> > a<sub>p</sub> (иначе расширение пойдёт дальше вправо, а не остановится на p). При этом i единственный.</li>
+            <li>Если i > m, то все i из интервала [m+1, p+k-1] подходят при условии a<sub>p+k</sub> > a<sub>m</sub>. Иначе расширение остановится раньше.</li>
+        </ul>
+        <p><strong>Случай 2: отрезок [p-k+1, p]</strong> (расширение влево). Рассмотрите самостоятельно.</p>
+    </div>
+
+    <!-- Подготовительные задания (частный случай) -->
+    <h2>📝 Подготовительные задания</h2>
+    <div class="card">
+        <p> Рассмотрим маленький пример.</p>
+        <p><strong>Исходные данные:</strong> n = 5, перестановка a = [3, 1, 4, 2, 5].</p>
+        <ul>
+            <li>Выпишите все возможные стартовые позиции i (от 1 до 5). Для каждого i смоделируйте процесс покраски (вручную или с помощью таблицы) и запишите, на каком шаге каждый камень становится белым.</li>
+            <li>Рассмотрите запрос (p=3, k=2). То есть камень №3 должен стать белым ровно на 2-м шаге. Переберите i от 1 до 5 и проверьте, для каких i это выполняется. Сравните с предсказанием из математической формализации.</li>
+            <li>Для запроса (p=4, k=3) найдите все подходящие i.</li>
+            <li>Постройте для каждого возможного отрезка [p, p+k-1] (при условии, что он не выходит за границы) позицию максимума. Проверьте условия из формализации.</li>
+            <li>Сформулируйте, как найти количество подходящих i без моделирования, используя только информацию о максимумах и соседних элементах.</li>
+        </ul>
+           </ol>
+    </div>
+
+    <!-- Анимация частного случая -->
+    <h2>🎬 Анимация частного случая</h2>
+    <div class="card">
+        <p>Наглядная демонстрация процесса покраски камней и визуализация расширяющегося отрезка. Видео показывает, как выбор начального камня влияет на порядок покраски.</p>
+        <div class="video-container">
+            <video height="300" controls style="border-radius: 20px; display: block; margin: 0 auto;">
+                <source src="video/7.mp4" type="video/mp4">
+                Ваш браузер не поддерживает тег видео. <a href="7.mp4">Скачайте видео</a> для просмотра.
+            </video>
+        </div>
+    </div>
+
+    <!-- Программная реализация -->
+    <h2>💻 Программная реализация</h2>
+    <div class="card">
+        <div class="centered">
+            <a href="program/7.cc" class="file-link" download="7.cc">📥 Скачать решение (C++)</a>
+        </div>
+    </div>
+
+    <!-- Вопросы для рефлексии -->
+    <h2>🔄 Вопросы для рефлексии</h2>
+    <div class="card">
+        <p><em>Нажмите на вопрос, чтобы увидеть размышления и ответ.</em></p>
+
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>1.</strong> Какие ключевые идеи из предыдущих задач пригодились здесь?
+            </div>
+            <div class="reflection-answer">Использование структур данных для быстрых запросов на отрезке (sparse table, дерево отрезков). Анализ поведения процесса как расширения интервала — похоже на задачи о росте отрезка. Также метод сведения к рассмотрению максимума на отрезке.</div>
+        </div>
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>2.</strong> Почему белый отрезок всегда является непрерывным? Как это свойство упрощает решение?
+            </div>
+            <div class="reflection-answer">Потому что мы всегда красим только соседей уже белых камней. Это гарантирует, что белые камни образуют один связный интервал. Упрощает до анализа двух границ.</div>
+        </div>
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>3.</strong> В чём состоит нетривиальность задачи? Что мешает просто перебрать все стартовые позиции для каждого запроса?
+            </div>
+            <div class="reflection-answer">n и q до 10^5, поэтому O(nq) невозможно. Нужно отвечать на запросы за O(log n) или O(1), используя предобработку. Нетривиальность в выводе формул для количества i через позицию максимума.</div>
+        </div>
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>4.</strong> Почему расширение может идти только в одну сторону до достижения p? Приведите контрпример, если бы расширение шло в обе стороны.
+            </div>
+            <div class="reflection-answer">Если отрезок расширяется и влево, и вправо, то p оказался бы внутри отрезка раньше, чем за k шагов. Формально, если p покрашен на шаге k, то до этого момента отрезок не содержал p, значит, он рос только с одной стороны.</div>
+        </div>
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>5.</strong> Как выбор структуры данных для поиска максимума влияет на общую сложность? Что лучше: sparse table или дерево отрезков?
+            </div>
+            <div class="reflection-answer">Sparse table даёт O(1) на запрос максимума и позиции, но требует O(n log n) памяти и не позволяет обновления (они не нужны). Дерево отрезков — O(log n) на запрос, но проще в реализации для поиска позиции максимума. Оба подходят, sparse table быстрее.</div>
+        </div>
+        <div class="reflection-item">
+            <div class="reflection-header" onclick="toggleAnswer(this, '.reflection-answer')">
+                <span class="toggle-icon">▶</span> <strong>6.</strong> Может ли существовать несколько максимумов на отрезке (ведь перестановка, все числа различны)? Как это упрощает анализ?
+            </div>
+            <div class="reflection-answer">Нет, все числа различны, поэтому максимум единственен. Это позволяет однозначно определить позицию m и не рассматривать случаи с несколькими максимумами.</div>
+        </div>
+    </div>
+
+    <hr>
+    <!-- Нижняя навигация -->
+    <div class="nav">
+        <div class="nav-arrow">
+            <a href="6.html">← Предыдущая</a>
+        </div>
+        <div class="nav-center">
+            <a href="index.html">Главная</a>
+            <a href="1.html">1</a>
+            <a href="2.html">2</a>
+            <a href="3.html">3</a>
+            <a href="4.html">4</a>
+            <a href="5.html">5</a>
+            <a href="6.html">6</a>
+            <a href="7.html" class="active">7</a>
+            <a href="8.html">8</a>
+        </div>
+        <div class="nav-arrow">
+            <a href="8.html">Следующая →</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleAnswer(headerElement, targetClass) {
+        let nextElem = headerElement.nextElementSibling;
+        while (nextElem && !nextElem.matches(targetClass)) nextElem = nextElem.nextElementSibling;
+        if (nextElem) {
+            nextElem.classList.toggle('show');
+            let iconSpan = headerElement.querySelector('.toggle-icon');
+            if (iconSpan) iconSpan.textContent = nextElem.classList.contains('show') ? '▼' : '▶';
+        }
+    }
+</script>
+</body>
+</html>
